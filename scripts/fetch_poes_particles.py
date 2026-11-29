@@ -182,7 +182,10 @@ async def fetch_json(session: aiohttp.ClientSession, url: str) -> list[dict] | N
                         "Particle flux: HTTP %d from %s (attempt %d)",
                         resp.status, url, attempt,
                     )
-        except (aiohttp.ClientError, asyncio.TimeoutError) as e:
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
+            # ValueError covers json.JSONDecodeError: SWPC sometimes serves a
+            # body with trailing extra data while the file is being rewritten
+            # (run 46274708220, 3-day file); retry, then skip this endpoint.
             if attempt == MAX_RETRIES:
                 logger.warning("Particle flux: %s for %s", type(e).__name__, url)
             await asyncio.sleep(2 ** attempt)
