@@ -1,0 +1,861 @@
+{
+ "forecast_window": {
+  "start": "2026-11-29",
+  "end": "2027-01-02",
+  "days": 34
+ },
+ "target": "M5+ (USGS Mw, per 2deg cell)",
+ "oos_skill_auc": 0.865,
+ "climatology_baseline_auc": 0.854,
+ "generated": "2026-11-29",
+ "method": "USGS catalog ETAS ensemble (ENET+GBT), isotonic-calibrated",
+ "cells": [
+  {
+   "lat": 26.0,
+   "lon": 128.0,
+   "prob": 0.1039,
+   "baseline": 0.1563,
+   "elevation_ratio": 0.66
+  },
+  {
+   "lat": 26.0,
+   "lon": 130.0,
+   "prob": 0.0448,
+   "baseline": 0.0649,
+   "elevation_ratio": 0.69
+  },
+  {
+   "lat": 26.0,
+   "lon": 132.0,
+   "prob": 0.0039,
+   "baseline": 0.0,
+   "elevation_ratio": 38.69
+  },
+  {
+   "lat": 26.0,
+   "lon": 134.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 26.0,
+   "lon": 136.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 26.0,
+   "lon": 138.0,
+   "prob": 0.0047,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.82
+  },
+  {
+   "lat": 26.0,
+   "lon": 140.0,
+   "prob": 0.0371,
+   "baseline": 0.0322,
+   "elevation_ratio": 1.15
+  },
+  {
+   "lat": 26.0,
+   "lon": 142.0,
+   "prob": 0.0783,
+   "baseline": 0.0987,
+   "elevation_ratio": 0.79
+  },
+  {
+   "lat": 26.0,
+   "lon": 144.0,
+   "prob": 0.0885,
+   "baseline": 0.0639,
+   "elevation_ratio": 1.39
+  },
+  {
+   "lat": 26.0,
+   "lon": 146.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 26.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 28.0,
+   "lon": 128.0,
+   "prob": 0.1551,
+   "baseline": 0.1324,
+   "elevation_ratio": 1.17
+  },
+  {
+   "lat": 28.0,
+   "lon": 130.0,
+   "prob": 0.1373,
+   "baseline": 0.1625,
+   "elevation_ratio": 0.84
+  },
+  {
+   "lat": 28.0,
+   "lon": 132.0,
+   "prob": 0.0155,
+   "baseline": 0.0228,
+   "elevation_ratio": 0.68
+  },
+  {
+   "lat": 28.0,
+   "lon": 134.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 28.0,
+   "lon": 136.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 28.0,
+   "lon": 138.0,
+   "prob": 0.0155,
+   "baseline": 0.0291,
+   "elevation_ratio": 0.53
+  },
+  {
+   "lat": 28.0,
+   "lon": 140.0,
+   "prob": 0.1039,
+   "baseline": 0.1132,
+   "elevation_ratio": 0.92
+  },
+  {
+   "lat": 28.0,
+   "lon": 142.0,
+   "prob": 0.1551,
+   "baseline": 0.1516,
+   "elevation_ratio": 1.02
+  },
+  {
+   "lat": 28.0,
+   "lon": 144.0,
+   "prob": 0.0448,
+   "baseline": 0.0732,
+   "elevation_ratio": 0.61
+  },
+  {
+   "lat": 28.0,
+   "lon": 146.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 28.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 30.0,
+   "lon": 128.0,
+   "prob": 0.0138,
+   "baseline": 0.0177,
+   "elevation_ratio": 0.78
+  },
+  {
+   "lat": 30.0,
+   "lon": 130.0,
+   "prob": 0.1806,
+   "baseline": 0.1656,
+   "elevation_ratio": 1.09
+  },
+  {
+   "lat": 30.0,
+   "lon": 132.0,
+   "prob": 0.1258,
+   "baseline": 0.1308,
+   "elevation_ratio": 0.96
+  },
+  {
+   "lat": 30.0,
+   "lon": 134.0,
+   "prob": 0.0039,
+   "baseline": 0.0,
+   "elevation_ratio": 38.69
+  },
+  {
+   "lat": 30.0,
+   "lon": 136.0,
+   "prob": 0.0047,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.82
+  },
+  {
+   "lat": 30.0,
+   "lon": 138.0,
+   "prob": 0.0561,
+   "baseline": 0.0639,
+   "elevation_ratio": 0.88
+  },
+  {
+   "lat": 30.0,
+   "lon": 140.0,
+   "prob": 0.0783,
+   "baseline": 0.094,
+   "elevation_ratio": 0.83
+  },
+  {
+   "lat": 30.0,
+   "lon": 142.0,
+   "prob": 0.0885,
+   "baseline": 0.2264,
+   "elevation_ratio": 0.39
+  },
+  {
+   "lat": 30.0,
+   "lon": 144.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 30.0,
+   "lon": 146.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 30.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 32.0,
+   "lon": 128.0,
+   "prob": 0.0047,
+   "baseline": 0.0125,
+   "elevation_ratio": 0.38
+  },
+  {
+   "lat": 32.0,
+   "lon": 130.0,
+   "prob": 0.1488,
+   "baseline": 0.0472,
+   "elevation_ratio": 3.15
+  },
+  {
+   "lat": 32.0,
+   "lon": 132.0,
+   "prob": 0.2001,
+   "baseline": 0.1615,
+   "elevation_ratio": 1.24
+  },
+  {
+   "lat": 32.0,
+   "lon": 134.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 32.0,
+   "lon": 136.0,
+   "prob": 0.0114,
+   "baseline": 0.0,
+   "elevation_ratio": 114.22
+  },
+  {
+   "lat": 32.0,
+   "lon": 138.0,
+   "prob": 0.0561,
+   "baseline": 0.0841,
+   "elevation_ratio": 0.67
+  },
+  {
+   "lat": 32.0,
+   "lon": 140.0,
+   "prob": 0.1039,
+   "baseline": 0.1142,
+   "elevation_ratio": 0.91
+  },
+  {
+   "lat": 32.0,
+   "lon": 142.0,
+   "prob": 0.1551,
+   "baseline": 0.1625,
+   "elevation_ratio": 0.95
+  },
+  {
+   "lat": 32.0,
+   "lon": 144.0,
+   "prob": 0.0047,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.82
+  },
+  {
+   "lat": 32.0,
+   "lon": 146.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 32.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 34.0,
+   "lon": 128.0,
+   "prob": 0.0019,
+   "baseline": 0.0,
+   "elevation_ratio": 19.34
+  },
+  {
+   "lat": 34.0,
+   "lon": 130.0,
+   "prob": 0.0138,
+   "baseline": 0.0,
+   "elevation_ratio": 138.45
+  },
+  {
+   "lat": 34.0,
+   "lon": 132.0,
+   "prob": 0.0371,
+   "baseline": 0.0426,
+   "elevation_ratio": 0.87
+  },
+  {
+   "lat": 34.0,
+   "lon": 134.0,
+   "prob": 0.0047,
+   "baseline": 0.0114,
+   "elevation_ratio": 0.41
+  },
+  {
+   "lat": 34.0,
+   "lon": 136.0,
+   "prob": 0.0703,
+   "baseline": 0.0706,
+   "elevation_ratio": 1.0
+  },
+  {
+   "lat": 34.0,
+   "lon": 138.0,
+   "prob": 0.0885,
+   "baseline": 0.0654,
+   "elevation_ratio": 1.35
+  },
+  {
+   "lat": 34.0,
+   "lon": 140.0,
+   "prob": 0.2181,
+   "baseline": 0.1236,
+   "elevation_ratio": 1.76
+  },
+  {
+   "lat": 34.0,
+   "lon": 142.0,
+   "prob": 0.1258,
+   "baseline": 0.1412,
+   "elevation_ratio": 0.89
+  },
+  {
+   "lat": 34.0,
+   "lon": 144.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 34.0,
+   "lon": 146.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 34.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 36.0,
+   "lon": 128.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 36.0,
+   "lon": 130.0,
+   "prob": 0.0039,
+   "baseline": 0.0114,
+   "elevation_ratio": 0.34
+  },
+  {
+   "lat": 36.0,
+   "lon": 132.0,
+   "prob": 0.0047,
+   "baseline": 0.0119,
+   "elevation_ratio": 0.39
+  },
+  {
+   "lat": 36.0,
+   "lon": 134.0,
+   "prob": 0.0114,
+   "baseline": 0.0119,
+   "elevation_ratio": 0.96
+  },
+  {
+   "lat": 36.0,
+   "lon": 136.0,
+   "prob": 0.0448,
+   "baseline": 0.0182,
+   "elevation_ratio": 2.47
+  },
+  {
+   "lat": 36.0,
+   "lon": 138.0,
+   "prob": 0.0667,
+   "baseline": 0.0898,
+   "elevation_ratio": 0.74
+  },
+  {
+   "lat": 36.0,
+   "lon": 140.0,
+   "prob": 0.37,
+   "baseline": 0.4143,
+   "elevation_ratio": 0.89
+  },
+  {
+   "lat": 36.0,
+   "lon": 142.0,
+   "prob": 0.2382,
+   "baseline": 0.3115,
+   "elevation_ratio": 0.76
+  },
+  {
+   "lat": 36.0,
+   "lon": 144.0,
+   "prob": 0.0409,
+   "baseline": 0.0571,
+   "elevation_ratio": 0.72
+  },
+  {
+   "lat": 36.0,
+   "lon": 146.0,
+   "prob": 0.0039,
+   "baseline": 0.0,
+   "elevation_ratio": 38.69
+  },
+  {
+   "lat": 36.0,
+   "lon": 148.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 38.0,
+   "lon": 128.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 38.0,
+   "lon": 130.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 38.0,
+   "lon": 132.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 38.0,
+   "lon": 134.0,
+   "prob": 0.0155,
+   "baseline": 0.0,
+   "elevation_ratio": 154.57
+  },
+  {
+   "lat": 38.0,
+   "lon": 136.0,
+   "prob": 0.0546,
+   "baseline": 0.0208,
+   "elevation_ratio": 2.63
+  },
+  {
+   "lat": 38.0,
+   "lon": 138.0,
+   "prob": 0.0897,
+   "baseline": 0.0436,
+   "elevation_ratio": 2.06
+  },
+  {
+   "lat": 38.0,
+   "lon": 140.0,
+   "prob": 0.0783,
+   "baseline": 0.0789,
+   "elevation_ratio": 0.99
+  },
+  {
+   "lat": 38.0,
+   "lon": 142.0,
+   "prob": 0.2181,
+   "baseline": 0.5166,
+   "elevation_ratio": 0.42
+  },
+  {
+   "lat": 38.0,
+   "lon": 144.0,
+   "prob": 0.1581,
+   "baseline": 0.1963,
+   "elevation_ratio": 0.81
+  },
+  {
+   "lat": 38.0,
+   "lon": 146.0,
+   "prob": 0.0047,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.82
+  },
+  {
+   "lat": 38.0,
+   "lon": 148.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 40.0,
+   "lon": 128.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 40.0,
+   "lon": 130.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 40.0,
+   "lon": 132.0,
+   "prob": 0.0039,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.68
+  },
+  {
+   "lat": 40.0,
+   "lon": 134.0,
+   "prob": 0.0039,
+   "baseline": 0.0,
+   "elevation_ratio": 38.69
+  },
+  {
+   "lat": 40.0,
+   "lon": 136.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 40.0,
+   "lon": 138.0,
+   "prob": 0.0155,
+   "baseline": 0.0,
+   "elevation_ratio": 154.57
+  },
+  {
+   "lat": 40.0,
+   "lon": 140.0,
+   "prob": 0.0783,
+   "baseline": 0.0187,
+   "elevation_ratio": 4.19
+  },
+  {
+   "lat": 40.0,
+   "lon": 142.0,
+   "prob": 0.4323,
+   "baseline": 0.3458,
+   "elevation_ratio": 1.25
+  },
+  {
+   "lat": 40.0,
+   "lon": 144.0,
+   "prob": 0.2181,
+   "baseline": 0.269,
+   "elevation_ratio": 0.81
+  },
+  {
+   "lat": 40.0,
+   "lon": 146.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 40.0,
+   "lon": 148.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 42.0,
+   "lon": 128.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 42.0,
+   "lon": 130.0,
+   "prob": 0.0047,
+   "baseline": 0.0286,
+   "elevation_ratio": 0.16
+  },
+  {
+   "lat": 42.0,
+   "lon": 132.0,
+   "prob": 0.0047,
+   "baseline": 0.0119,
+   "elevation_ratio": 0.39
+  },
+  {
+   "lat": 42.0,
+   "lon": 134.0,
+   "prob": 0.0047,
+   "baseline": 0.0125,
+   "elevation_ratio": 0.38
+  },
+  {
+   "lat": 42.0,
+   "lon": 136.0,
+   "prob": 0.0047,
+   "baseline": 0.0062,
+   "elevation_ratio": 0.75
+  },
+  {
+   "lat": 42.0,
+   "lon": 138.0,
+   "prob": 0.0155,
+   "baseline": 0.0187,
+   "elevation_ratio": 0.83
+  },
+  {
+   "lat": 42.0,
+   "lon": 140.0,
+   "prob": 0.0897,
+   "baseline": 0.0478,
+   "elevation_ratio": 1.88
+  },
+  {
+   "lat": 42.0,
+   "lon": 142.0,
+   "prob": 0.2181,
+   "baseline": 0.3349,
+   "elevation_ratio": 0.65
+  },
+  {
+   "lat": 42.0,
+   "lon": 144.0,
+   "prob": 0.1806,
+   "baseline": 0.1443,
+   "elevation_ratio": 1.25
+  },
+  {
+   "lat": 42.0,
+   "lon": 146.0,
+   "prob": 0.1025,
+   "baseline": 0.0981,
+   "elevation_ratio": 1.04
+  },
+  {
+   "lat": 42.0,
+   "lon": 148.0,
+   "prob": 0.0114,
+   "baseline": 0.0,
+   "elevation_ratio": 114.22
+  },
+  {
+   "lat": 44.0,
+   "lon": 128.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 44.0,
+   "lon": 130.0,
+   "prob": 0.0047,
+   "baseline": 0.0244,
+   "elevation_ratio": 0.19
+  },
+  {
+   "lat": 44.0,
+   "lon": 132.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 44.0,
+   "lon": 134.0,
+   "prob": 0.0039,
+   "baseline": 0.0,
+   "elevation_ratio": 38.69
+  },
+  {
+   "lat": 44.0,
+   "lon": 136.0,
+   "prob": 0.0047,
+   "baseline": 0.0114,
+   "elevation_ratio": 0.41
+  },
+  {
+   "lat": 44.0,
+   "lon": 138.0,
+   "prob": 0.0114,
+   "baseline": 0.0,
+   "elevation_ratio": 114.22
+  },
+  {
+   "lat": 44.0,
+   "lon": 140.0,
+   "prob": 0.0155,
+   "baseline": 0.0177,
+   "elevation_ratio": 0.88
+  },
+  {
+   "lat": 44.0,
+   "lon": 142.0,
+   "prob": 0.0155,
+   "baseline": 0.0358,
+   "elevation_ratio": 0.43
+  },
+  {
+   "lat": 44.0,
+   "lon": 144.0,
+   "prob": 0.0155,
+   "baseline": 0.0114,
+   "elevation_ratio": 1.35
+  },
+  {
+   "lat": 44.0,
+   "lon": 146.0,
+   "prob": 0.1025,
+   "baseline": 0.1537,
+   "elevation_ratio": 0.67
+  },
+  {
+   "lat": 44.0,
+   "lon": 148.0,
+   "prob": 0.1551,
+   "baseline": 0.2555,
+   "elevation_ratio": 0.61
+  },
+  {
+   "lat": 46.0,
+   "lon": 128.0,
+   "prob": 0.0,
+   "baseline": 0.0,
+   "elevation_ratio": 0.0
+  },
+  {
+   "lat": 46.0,
+   "lon": 130.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 46.0,
+   "lon": 132.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 46.0,
+   "lon": 134.0,
+   "prob": 0.0006,
+   "baseline": 0.0,
+   "elevation_ratio": 6.31
+  },
+  {
+   "lat": 46.0,
+   "lon": 136.0,
+   "prob": 0.0039,
+   "baseline": 0.0057,
+   "elevation_ratio": 0.68
+  },
+  {
+   "lat": 46.0,
+   "lon": 138.0,
+   "prob": 0.0015,
+   "baseline": 0.0,
+   "elevation_ratio": 14.7
+  },
+  {
+   "lat": 46.0,
+   "lon": 140.0,
+   "prob": 0.0047,
+   "baseline": 0.0,
+   "elevation_ratio": 46.97
+  },
+  {
+   "lat": 46.0,
+   "lon": 142.0,
+   "prob": 0.0155,
+   "baseline": 0.054,
+   "elevation_ratio": 0.29
+  },
+  {
+   "lat": 46.0,
+   "lon": 144.0,
+   "prob": 0.0155,
+   "baseline": 0.0177,
+   "elevation_ratio": 0.88
+  },
+  {
+   "lat": 46.0,
+   "lon": 146.0,
+   "prob": 0.0155,
+   "baseline": 0.0177,
+   "elevation_ratio": 0.88
+  },
+  {
+   "lat": 46.0,
+   "lon": 148.0,
+   "prob": 0.0448,
+   "baseline": 0.053,
+   "elevation_ratio": 0.85
+  }
+ ]
+}
