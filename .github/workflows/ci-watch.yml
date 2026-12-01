@@ -1,13 +1,14 @@
 name: CI watch
 
 # Daily health check of the backfill pipeline (replaces the Claude routine
-# "geohazard-ci-watch"). Posts to Discord only when something needs a human:
+# "geohazard-ci-watch"). Writes to one rolling issue ('CI watch: 要確認',
+# label ci-watch) only when something needs a human; a clean day closes it:
 #   - the Hugging Face canonical DB (yasumorishima/japan-geohazard) has not
 #     been updated for more than MAX_STALE_HOURS (backfill uploads it once a
 #     day, at the UTC 00:00 run), or
 #   - the latest two completed Backfill Data runs both failed, or
 #   - no Backfill Data run has succeeded in the last MAX_NO_SUCCESS_HOURS.
-# Read-only: it changes nothing.
+# Read-only on the pipeline: it changes nothing but that issue.
 
 on:
   schedule:
@@ -17,6 +18,7 @@ on:
 permissions:
   actions: read
   contents: read
+  issues: write
 
 jobs:
   watch:
@@ -27,9 +29,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           MAX_STALE_HOURS: '50'
           MAX_NO_SUCCESS_HOURS: '24'
+          RUN_ID: ${{ github.run_id }}
         run: |
           python3 - <<'EOF'
           import json, os, time, urllib.request
@@ -96,17 +98,33 @@ jobs:
 
           print('\n'.join(lines))
           print('PROBLEMS:', problems or 'none')
-          if not problems:
-              raise SystemExit(0)
-
-          url = os.environ.get('DISCORD_WEBHOOK_URL', '')
-          if not url:
-              print('DISCORD_WEBHOOK_URL not set; not notifying')
-              raise SystemExit(1)
-          body = '**geohazard CI watch: 要確認**\n' + '\n'.join('- ' + p for p in problems) + '\n\n' + '\n'.join(lines)
-          payload = json.dumps({'content': body[:1900]}).encode()
-          req = urllib.request.Request(url, data=payload,
-                                       headers=dict(UA, **{'Content-Type': 'application/json'}))
-          urllib.request.urlopen(req, timeout=60)
-          print('notified Discord')
+          run_url = f"https://github.com/{os.environ['REPO']}/actions/runs/{os.environ['RUN_ID']}"
+          body = (f'## {now:%Y-%m-%d %H:%M} UTC\n\n'
+                  + ('\n'.join('- ' + p for p in problems) + '\n\n' if problems else '')
+                  + '\n'.join(lines) + '\n\n' + run_url + '\n')
+          open('ci_watch_report.md', 'w').write(body)
+          open('ci_watch_status', 'w').write('problem' if problems else 'clean')
           EOF
+
+      - name: Post to issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -f ci_watch_status ] || { echo "no report"; exit 1; }
+          STATUS=$(cat ci_watch_status)
+          TITLE="CI watch: 要確認"
+          OPEN=$(gh issue list --repo "$REPO" --state open --label ci-watch --limit 20 \
+                   --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ "$STATUS" = "problem" ]; then
+            if [ -n "$OPEN" ]; then
+              gh issue comment "$OPEN" --repo "$REPO" --body-file ci_watch_report.md
+            else
+              gh label create ci-watch --repo "$REPO" --color D93F0B \
+                --description "Daily CI watch findings" 2>/dev/null || true
+              gh issue create --repo "$REPO" --title "$TITLE" --label ci-watch --body-file ci_watch_report.md
+            fi
+          elif [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --repo "$REPO" --reason completed --comment "$(cat ci_watch_report.md)"
+          fi
