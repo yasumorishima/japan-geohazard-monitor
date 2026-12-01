@@ -1,0 +1,62 @@
+name: Dependabot auto-merge
+
+# Security updates from Dependabot are merged without a human once the check
+# below passes. Version updates are switched off in .github/dependabot.yml
+# (open-pull-requests-limit: 0), so every Dependabot PR here is a security fix.
+# A PR that fails the check, or touches a package on the hold list, stays open
+# for the scheduled watch to verify by hand.
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v2
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the update
+        env:
+          DEPS_JSON: ${{ steps.meta.outputs.updated-dependencies-json }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+        run: |
+          pip install -r requirements.txt
+          python3 -m compileall -q scripts > /dev/null
+      - name: Hold list
+        id: hold
+        env:
+          NAMES: ${{ steps.meta.outputs.dependency-names }}
+        run: |
+          HOLD=""
+          held=no
+          for n in $(echo "$NAMES" | tr ',' ' '); do
+            for h in $HOLD; do
+              if [ "$(echo "$n" | tr 'A-Z_' 'a-z-')" = "$h" ]; then held=yes; fi
+            done
+          done
+          echo "held=$held" >> "$GITHUB_OUTPUT"
+          echo "dependencies: $NAMES  held: $held"
+      - name: Merge
+        if: steps.hold.outputs.held == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --merge "$PR_URL"
+      - name: Leave held PR for the watch
+        if: steps.hold.outputs.held == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr comment "$PR_URL" --body "Held: a package on the hold list changes numerical results. The scheduled watch verifies and merges it by hand."

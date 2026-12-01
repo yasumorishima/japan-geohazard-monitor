@@ -1,0 +1,9 @@
+version: 2
+# Security updates only: version updates are off (limit 0). Security PRs are
+# merged by .github/workflows/dependabot-automerge.yml.
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
