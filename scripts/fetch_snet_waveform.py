@@ -30,7 +30,7 @@ Backfill strategy:
     - Recent 7 days (4 segments/day) + backfill gaps (1 segment/day)
     - Priority: velocity (0120) > acceleration (0120A) > high-gain (0120C)
     - HinetPy session limits: ~200 req/day → budget ~160 for 3 codes
-    - Reports per-sensor coverage via Discord
+    - Reports per-sensor coverage via the Pipeline notices issue
 
 References:
     Aoi et al. (2020) Earth Planets Space 72:126 (S-net overview)
@@ -167,33 +167,22 @@ EXPECTED_FS = 100.0
 
 
 # ---------------------------------------------------------------------------
-# Discord notification helper
+# Notice helper (rolling GitHub issue; was Discord)
 # ---------------------------------------------------------------------------
 
-def send_discord(title: str, description: str, fields: list[dict] = None,
-                 color: int = 3447003) -> None:
-    """Send a Discord embed notification via curl. Non-blocking, fail-silent."""
-    webhook_url = os.environ.get("DISCORD_WEBHOOK_URL", "")
-    if not webhook_url:
-        return
+def send_notice(title: str, description: str, fields: list[dict] = None,
+                color: int = 0) -> None:
+    """Post a notice to the rolling 'Pipeline notices' issue (was Discord).
+    Fail-silent; color is kept for the old call signature and ignored."""
     try:
-        import subprocess
-        embed = {"title": title, "description": description, "color": color}
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from notify_issue import post_discord_payload
+        embed = {"title": title, "description": description}
         if fields:
             embed["fields"] = fields
-        embed["footer"] = {"text": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
-        payload = json.dumps({"embeds": [embed]})
-        result = subprocess.run(
-            ["curl", "-sS", "-w", "\nHTTP %{http_code}\n",
-             "-X", "POST", webhook_url,
-             "-H", "Content-Type: application/json",
-             "-d", payload],
-            capture_output=True, text=True, timeout=15,
-        )
-        if "HTTP 2" not in result.stdout and "HTTP 2" not in result.stderr:
-            logger.warning("Discord curl: %s %s", result.stdout.strip(), result.stderr.strip())
+        post_discord_payload({"embeds": [embed]})
     except Exception as exc:
-        logger.warning("Discord notification failed: %s", exc)
+        logger.warning("Notice failed: %s", exc)
 
 
 # ---------------------------------------------------------------------------
@@ -1181,7 +1170,7 @@ async def main() -> None:
         if not dates_to_fetch:
             # Gaps exist only in the recent window (already covered by recent_dates check)
             logger.info("No historical gaps found outside recent window.")
-            send_discord(
+            send_notice(
                 "⚠️ S-net Multi-Sensor — Stalled",
                 f"No gaps found in full history scan. Coverage: {pct}%\n"
                 f"{report['total_dates']} dates, {report['total_rows']:,} rows",
@@ -1222,7 +1211,7 @@ async def main() -> None:
     except HinetAuthError as exc:
         if getattr(exc, "kind", "auth") == "unreachable":
             logger.error("NIED portal unreachable: %s", exc)
-            send_discord(
+            send_notice(
                 "⚠️ S-net Waveform — NIED Portal Unreachable",
                 "The NIED portal accepted the connection and then did not answer "
                 "the login request. The credentials were never evaluated, so there "
@@ -1231,7 +1220,7 @@ async def main() -> None:
             )
             return
         logger.error("Authentication failed: %s", exc)
-        send_discord(
+        send_notice(
             "⚠️ S-net Waveform — Auth Failed",
             "Authentication to NIED failed. Check the network credentials.",
             color=15158332,
@@ -1263,7 +1252,7 @@ async def main() -> None:
     coverage_path.write_text(json.dumps(report, indent=2, default=str))
     logger.info("Coverage report saved to %s", coverage_path)
 
-    # Final Discord notification with full coverage
+    # Final notice with full coverage
     logger.info(
         "Fetch complete: inserted %d records (coverage %.1f%%)",
         inserted, report["coverage_pct"],

@@ -7,6 +7,10 @@ on:
         description: 'What are you testing?'
         required: true
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -58,7 +62,7 @@ jobs:
           HINET_PASS: ${{ secrets.HINET_PASS }}
           GEOHAZARD_DB_PATH: ./data/geohazard.db
           SNET_MAX_REQUESTS: "5"
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p data results
           # Run the ACTUAL production script with 2-request cap
@@ -88,10 +92,10 @@ jobs:
             results/snet_smoke_test.txt
           retention-days: 30
 
-      - name: Notify Discord
+      - name: Post notice to issue
         if: always()
         run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then exit 0; fi
           STATUS="${{ job.status }}"
           if [ "$STATUS" = "success" ]; then
             TITLE="✅ S-net Pipeline Test PASSED"
@@ -106,9 +110,7 @@ jobs:
           if [ -z "$COUNTS" ]; then
             COUNTS=$(tail -20 results/snet_test.txt 2>/dev/null | grep -E "OK|FAIL|WARN" | head -1 || echo "Check artifact")
           fi
-          curl -sS -w "\nHTTP %{http_code}\n" -X POST "$DISCORD_WEBHOOK_URL" \
-            -H "Content-Type: application/json" \
-            -d "{
+          python3 scripts/notify_issue.py --discord-json "{
               \"embeds\": [{
                 \"title\": \"$TITLE\",
                 \"color\": $COLOR,
@@ -120,5 +122,5 @@ jobs:
               }]
             }"
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
         continue-on-error: true
