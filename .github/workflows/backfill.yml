@@ -26,7 +26,7 @@ name: Backfill Data
 #                                 Then Snapshot / Coverage / Upload
 #                                 checkpoint artifact (target ガード) /
 #                                 Upload canonical DB to Hugging Face
-#                                 (UTC 00:00 cron のみ) / Discord / Issue.
+#                                 (UTC 00:00 cron のみ) / Issue (report: rolling issue).
 #
 # Storage: the GitHub artifact chain (backfill-checkpoint-<run_id>) is the
 # per-run working state restored by each fetch job. The Hugging Face dataset
@@ -4145,11 +4145,13 @@ jobs:
           prune backfill-light- 8
           prune backfill-modis- 8
 
-      - name: Notify Discord
+      # Builds the coverage report. It used to go to Discord; it now goes to
+      # one rolling GitHub issue (next step), so problems are tracked in the
+      # repo and the owner needs no Discord notice for it.
+      - name: Build backfill report
         if: always()
         continue-on-error: true
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           FETCH_EARTHQUAKES: ${{ needs.light.outputs.fetch_earthquakes }}
           FETCH_TEC_EVENT: ${{ needs.light.outputs.fetch_tec_event }}
           FETCH_TEC_RANDOM: ${{ needs.light.outputs.fetch_tec_random }}
@@ -4206,13 +4208,13 @@ jobs:
           RESTORED_HINET: ${{ needs.fetch-hinet.outputs.restore_restored }}
           RESTORED_GNSS: ${{ needs.fetch-gnss.outputs.restore_restored }}
         run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then exit 0; fi
+          mkdir -p results
+          rm -f results/backfill_report.md results/backfill_report_status
           # When the merge step failed (e.g. base missing under --require-base),
           # data/geohazard.db doesn't exist for the per-table coverage queries.
           if [ ! -f data/geohazard.db ]; then
             python3 -c "
-          import json, os, urllib.request
-          url = os.environ.get('DISCORD_WEBHOOK_URL', '')
+          import os
           run_url = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
           body = (
               'fetch-modis: ' + os.environ.get('FETCH_MODIS_RESULT', 'unknown') + '\n'
@@ -4232,16 +4234,10 @@ jobs:
               'restore light: ' + os.environ.get('RESTORE_LIGHT', '?') + ' (' + os.environ.get('RESTORED_LIGHT', '?') + ')\n'
               '\nNo merged DB to report coverage from.'
           )
-          attempt = '${{ github.run_attempt }}'
-          rerun_suffix = f' [rerun #{attempt}]' if attempt != '1' else ''
-          payload = json.dumps({'embeds': [{
-              'title': f'🔴 Backfill #${{ github.run_number }}{rerun_suffix} -- merge skipped/failed',
-              'color': 15158332,
-              'description': body[:4000],
-              'footer': {'text': run_url},
-          }]}).encode()
-          req = urllib.request.Request(url, data=payload, headers={'Content-Type': 'application/json', 'User-Agent': 'geohazard-backfill-notify/1.0'})
-          urllib.request.urlopen(req)
+          print(body)
+          open('results/backfill_report.md', 'w').write(
+              '### 🔴 merge skipped/failed\n\n' + chr(96)*3 + '\n' + body + '\n' + chr(96)*3 + '\n\n' + run_url + '\n')
+          open('results/backfill_report_status', 'w').write('problem')
           "
             exit 0
           fi
@@ -4373,29 +4369,48 @@ jobs:
           print('ALERTS: ' + ('; '.join(alerts) if alerts else 'none'))
           print('BACKFILL_REPORT_END')
 
-          attempt = '${{ github.run_attempt }}'
-          rerun_suffix = f' [rerun #{attempt}]' if attempt != '1' else ''
-          if alerts or failed_steps:
-              color = 15158332
-              title = f'🔴 Backfill #${{ github.run_number }}{rerun_suffix} -- issues detected'
-          elif all_95:
-              color = 3066993
-              title = f'🎉 Backfill #${{ github.run_number }}{rerun_suffix} -- ≥95% coverage!'
-          else:
-              import sys
-              sys.exit(0)
-
-          url = os.environ.get('DISCORD_WEBHOOK_URL', '')
           run_url = 'https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'
-          payload = json.dumps({'embeds': [{
-              'title': title,
-              'color': color,
-              'description': report[:4000],
-              'footer': {'text': run_url},
-          }]}).encode()
-          req = urllib.request.Request(url, data=payload, headers={'Content-Type': 'application/json', 'User-Agent': 'geohazard-backfill-notify/1.0'})
-          urllib.request.urlopen(req)
+          problem = bool(alerts or failed_steps)
+          md = ('### 🔴 issues detected\n\n' if problem else '### ✅ clean\n\n')
+          if alerts:
+              md += '**Alerts:** ' + '; '.join(alerts) + '\n\n'
+          md += report + '\n\n' + run_url + '\n'
+          open('results/backfill_report.md', 'w').write(md)
+          open('results/backfill_report_status', 'w').write('problem' if problem else 'clean')
           "
+
+      # One rolling issue instead of a Discord message per run: a run with a
+      # problem (failed step / job, alert) adds a comment to the open issue
+      # 'Backfill report: problems detected' (creating it if none is open);
+      # a clean run closes it. Label backfill-report, separate from the
+      # 'Backfill failure:' issues of the steps below.
+      - name: Post backfill report to issue
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f results/backfill_report_status ] || { echo "no report built"; exit 0; }
+          STATUS=$(cat results/backfill_report_status)
+          REPO="${{ github.repository }}"
+          TITLE="Backfill report: problems detected"
+          HEAD="Backfill #${{ github.run_number }} (attempt ${{ github.run_attempt }})"
+          OPEN=$(gh issue list --repo "$REPO" --state open --label backfill-report --limit 20 \
+                   --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          { echo "## $HEAD"; echo; cat results/backfill_report.md; } > results/backfill_report_issue.md
+          if [ "$STATUS" = "problem" ]; then
+            if [ -n "$OPEN" ]; then
+              gh issue comment "$OPEN" --repo "$REPO" --body-file results/backfill_report_issue.md
+            else
+              gh label create backfill-report --repo "$REPO" --color D93F0B \
+                --description "Rolling backfill coverage report" 2>/dev/null || true
+              gh issue create --repo "$REPO" --title "$TITLE" --label backfill-report \
+                --body-file results/backfill_report_issue.md
+            fi
+          elif [ "$STATUS" = "clean" ] && [ -n "$OPEN" ]; then
+            gh issue close "$OPEN" --repo "$REPO" --reason completed \
+              --comment "$HEAD: clean (no failed step, no alert). ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}"
+          fi
 
       # The auto-rerun of failed fetch jobs lives in backfill-rerun.yml
       # (workflow_run trigger): called from inside this still-running run,
