@@ -4365,6 +4365,14 @@ jobs:
           if all_95:
               report += '\n\n🎉 ALL ≥95%! Backfill nearly complete'
 
+          # Same text in the job log, so a reader without Discord (a Claude
+          # session polling the API) sees step-level failures: steps with
+          # continue-on-error report conclusion success through the API.
+          print('BACKFILL_REPORT_BEGIN attempt=${{ github.run_attempt }}')
+          print(report)
+          print('ALERTS: ' + ('; '.join(alerts) if alerts else 'none'))
+          print('BACKFILL_REPORT_END')
+
           attempt = '${{ github.run_attempt }}'
           rerun_suffix = f' [rerun #{attempt}]' if attempt != '1' else ''
           if alerts or failed_steps:
