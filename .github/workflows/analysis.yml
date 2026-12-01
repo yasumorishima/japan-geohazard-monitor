@@ -23,6 +23,11 @@ on:
         required: false
         default: 'false'
 
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
 jobs:
   # ====== JOB 1: FETCH ======
   # Data collection + validation + gap diagnosis.
@@ -183,7 +188,7 @@ jobs:
           GEOHAZARD_DB_PATH: ./data/geohazard.db
           HINET_USER: ${{ secrets.HINET_USER }}
           HINET_PASS: ${{ secrets.HINET_PASS }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           pip install HinetPy 2>/dev/null || true
           python3 scripts/fetch_snet_waveform.py || echo "S-net waveform fetch failed (non-fatal)"
@@ -476,7 +481,7 @@ jobs:
         run: |
           python3 scripts/diagnose_data_gaps.py --db ./data/geohazard.db --json --ci
 
-      - name: Notify Discord — fetch phase complete
+      - name: Post notice to issue — fetch phase complete
         if: always()
         run: |
           mkdir -p results/midrun
@@ -558,11 +563,9 @@ jobs:
           SUMMARY=$(cat /tmp/notify_summary.txt 2>/dev/null || echo "Stats unavailable")
           PROBLEMS=$(cat /tmp/notify_problems.txt 2>/dev/null || echo "Unknown")
           echo "::notice::Fetch phase: $SUMMARY"
-          # Discord notification
-          if [ -n "$DISCORD_WEBHOOK_URL" ]; then
-            curl -sS -w "\nHTTP %{http_code}\n" -X POST "$DISCORD_WEBHOOK_URL" \
-              -H "Content-Type: application/json" \
-              -d "{
+          # Notice to the Pipeline notices issue
+          if [ -n "$GH_TOKEN" ]; then
+            python3 scripts/notify_issue.py --discord-json "{
                 \"embeds\": [{
                   \"title\": \"📡 Fetch Phase Complete\",
                   \"color\": 3447003,
@@ -576,7 +579,7 @@ jobs:
               }"
           fi
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
           GEOHAZARD_DB_PATH: ./data/geohazard.db
         continue-on-error: true
 
@@ -584,7 +587,7 @@ jobs:
         id: wal_flush
         if: always()
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p results/midrun
           SNAPSHOT_LOG=results/midrun/snapshot.log
@@ -767,11 +770,11 @@ jobs:
             log "::error::Snapshot step FAILED (rc=$FLUSH_RC, reason=$REASON) — DB will NOT be uploaded"
           fi
 
-          # Discord notification — fires on both success and failure.
+          # Notice to the Pipeline notices issue — fires on both success and failure.
           # Uses a quoted heredoc so bash does NOT interpolate anything
           # into the python source. All params come via environment vars
           # so special characters in log tails can't break the syntax.
-          if [ -n "$DISCORD_WEBHOOK_URL" ]; then
+          if [ -n "$GH_TOKEN" ]; then
             if [ $FLUSH_RC -eq 0 ]; then
               export SNAPSHOT_TITLE="💾 DB Snapshot OK"
               export SNAPSHOT_COLOR=3066993
@@ -788,7 +791,6 @@ jobs:
             python3 <<'PYEOF' || true
           import json, os, urllib.request, pathlib
 
-          url = os.environ['DISCORD_WEBHOOK_URL']
           title = os.environ['SNAPSHOT_TITLE']
           color = int(os.environ['SNAPSHOT_COLOR'])
           desc = os.environ['SNAPSHOT_DESC']
@@ -803,7 +805,7 @@ jobs:
           except Exception as e:
               tail = f'(could not read log: {e})'
           tail_block = f'```\n{tail}\n```'
-          # Discord field value max is 1024 chars
+          # (old Discord field limit, kept)
           if len(tail_block) > 1024:
               tail_block = tail_block[:1015] + '\n```'
 
@@ -820,20 +822,10 @@ jobs:
                   'footer': {'text': 'DB Snapshot'},
               }]
           }
-          body = json.dumps(payload).encode()
-          req = urllib.request.Request(
-              url,
-              data=body,
-              headers={
-                  'Content-Type': 'application/json',
-                  'User-Agent': 'geohazard-snapshot/1.0',
-              },
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  print(f'Discord HTTP {r.status}')
-          except Exception as e:
-              print(f'Discord notify error: {e}')
+          import sys
+          sys.path.insert(0, 'scripts')
+          from notify_issue import post_discord_payload
+          post_discord_payload(payload)
           PYEOF
           fi
 
@@ -1065,7 +1057,7 @@ jobs:
 
       # ====== CRITICAL RESULTS CHECKPOINT ======
 
-      - name: Notify Discord — ML complete
+      - name: Post notice to issue — ML complete
         if: always()
         run: |
           mkdir -p results/midrun
@@ -1088,11 +1080,9 @@ jobs:
           echo "Time: $(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> results/midrun/ml_report.txt
           echo "Results: $AUC" >> results/midrun/ml_report.txt
           echo "::notice::ML phase: $AUC"
-          # Discord notification
-          if [ -n "$DISCORD_WEBHOOK_URL" ]; then
-            curl -sS -w "\nHTTP %{http_code}\n" -X POST "$DISCORD_WEBHOOK_URL" \
-              -H "Content-Type: application/json" \
-              -d "{
+          # Notice to the Pipeline notices issue
+          if [ -n "$GH_TOKEN" ]; then
+            python3 scripts/notify_issue.py --discord-json "{
                 \"embeds\": [{
                   \"title\": \"🧠 ML Phase Complete\",
                   \"color\": 10181046,
@@ -1105,7 +1095,7 @@ jobs:
               }"
           fi
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
         continue-on-error: true
 
       - name: Upload midrun report (ML)
@@ -1181,16 +1171,16 @@ jobs:
           path: data/geohazard.db
           retention-days: 90
 
-      - name: Notify Discord
+      - name: Post notice to issue
         if: always()
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GH_TOKEN: ${{ github.token }}
           JOB_STATUS: ${{ job.status }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           FETCH_RESULT: ${{ needs.fetch.result }}
         run: |
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "DISCORD_WEBHOOK_URL not set, skipping"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "GH_TOKEN not set, skipping"
             exit 0
           fi
           # Rich final notification — includes data validation summary, problem
@@ -1200,7 +1190,6 @@ jobs:
           python3 <<'PYEOF' || true
           import json, os, pathlib, urllib.request
 
-          webhook = os.environ['DISCORD_WEBHOOK_URL']
           job_status = os.environ.get('JOB_STATUS', 'unknown')
           fetch_result = os.environ.get('FETCH_RESULT', 'unknown')
           run_url = os.environ['RUN_URL']
@@ -1283,19 +1272,9 @@ jobs:
                   'footer': {'text': 'Earthquake Correlation Analysis'},
               }]
           }
-          body = json.dumps(payload).encode()
-          req = urllib.request.Request(
-              webhook,
-              data=body,
-              headers={
-                  'Content-Type': 'application/json',
-                  'User-Agent': 'geohazard-final-notify/1.0',
-              },
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  print(f'Discord HTTP {r.status}')
-          except Exception as e:
-              print(f'Discord notify error: {e}')
+          import sys
+          sys.path.insert(0, 'scripts')
+          from notify_issue import post_discord_payload
+          post_discord_payload(payload)
           PYEOF
         continue-on-error: true
