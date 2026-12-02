@@ -1207,3 +1207,13 @@ removes the 36 within-cell passes of cached space-weather columns. An ETAS start
 of no-verdict readings find nothing, secondary readings (within-cell AUC, log-score, PR-AUC, area skill score,
 N / S tests) are printed in every report, and four prospective tests and a state-space b-value arm were frozen;
 the passive-microwave pilot is in progress (update 198).
+
+The headline stays at 0.778 on the honest axis (0.777844; main axis 0.787474, on which verdicts are read;
+0.122 from 0.90). The 2,280 one-degree arena cells, scored at 3-day steps, contain 0.781 of the world's first
+M >= 6 mainshocks of 1990-2024 (2,899 of 3,710); the outside ones would rank at AUC 0.20 on catalogue columns.
+Built only from what ComCat published within one day, the day-level columns would cost -0.000812 on the main
+axis and -0.000718 on the honest axis; the stated numbers carry that caveat. An independent audit found no
+leak; its follow-ups (magnitude scale, near misses, depth classes, quiet-stratum re-read) find no effect. The
+passive-microwave and along-track altimetry pilots fail at this size, an Indonesian below-floor reading and
+the Tokai strain redo are not found at this size, and a TabPFN-2 room check (Built with PriorLabs-TabPFN)
+shows no room; a phase-picker validation is in progress (update 199).
