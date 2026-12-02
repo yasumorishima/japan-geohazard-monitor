@@ -36,6 +36,7 @@ import json
 import logging
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -108,6 +109,14 @@ RECENT_RESERVE_CHUNKS = int(
 # Legacy MAX_FETCHES retained for backward compatibility but unused once
 # chunk fetcher is wired through. New deployments should set IOC_MAX_CHUNKS.
 MAX_FETCHES = int(os.environ.get("IOC_MAX_FETCHES", "200"))
+# Wall-clock budget (minutes, from script start) after which no new chunk is
+# started; chunks already in flight finish and are stored. The workflow step
+# times out at 35 min, and station discovery alone took 11.5 min in run
+# 46741626671, which then hit the timeout mid-loop. Unstarted chunks are
+# picked up by the next cron run.
+TIME_BUDGET_S = float(os.environ.get("IOC_TIME_BUDGET_MIN", "25")) * 60
+_T0 = time.monotonic()
+BUDGET_SKIP = object()
 
 
 class _TransientFailure:
@@ -674,6 +683,8 @@ async def main():
     async def fetch_one_chunk(session: aiohttp.ClientSession,
                                chunk_start: datetime, station: dict):
         async with sem:
+            if time.monotonic() - _T0 > TIME_BUDGET_S:
+                return chunk_start, station, BUDGET_SKIP
             chunk_start_str = chunk_start.strftime("%Y-%m-%d")
             chunk_end = chunk_start + timedelta(days=CHUNK_DAYS - 1)
             time_start = f"{chunk_start_str} 00:00:00"
@@ -688,6 +699,7 @@ async def main():
     inserted_chunks = 0
     failed_count = 0
     transient_skipped = 0
+    budget_skipped = 0
 
     async with aiohttp.ClientSession() as session:
         tasks = [fetch_one_chunk(session, c, s) for c, s in target_chunks]
@@ -695,7 +707,14 @@ async def main():
             chunk_start, station, rows = await coro
             chunk_start_str = chunk_start.strftime("%Y-%m-%d")
             code = station["code"]
-            if rows is TRANSIENT_FAILURE:
+            if rows is BUDGET_SKIP:
+                budget_skipped += 1
+                if budget_skipped == 1:
+                    logger.info(
+                        "Time budget of %.0f min reached: no new chunks started "
+                        "(left for the next run)", TIME_BUDGET_S / 60,
+                    )
+            elif rows is TRANSIENT_FAILURE:
                 transient_skipped += 1
                 if transient_skipped <= 5 or transient_skipped % 20 == 0:
                     logger.info(
@@ -736,8 +755,10 @@ async def main():
 
     logger.info(
         "IOC sea level chunk fetch complete: %d records / %d chunks inserted, "
-        "%d chunks failed (definitive), %d chunks transient-skipped",
+        "%d chunks failed (definitive), %d chunks transient-skipped, "
+        "%d chunks left by the time budget",
         total_records, inserted_chunks, failed_count, transient_skipped,
+        budget_skipped,
     )
 
 
