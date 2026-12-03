@@ -5,3 +5,4 @@ data/ais.db
 data/*.db
 *.egg-info/
 .venv/
+.cache_readme_visuals/
