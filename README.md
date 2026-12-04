@@ -21,8 +21,6 @@ It is research, not a warning service.
 >
 > 本リポジトリは個人の研究および開発の記録です。地震の予知・予測・予報・警報その他の運用情報ではなく、いかなる警報も発信しません。記載の数値は公開カタログを用いた事後的な研究指標であり、探索段階のもので、誤りを含む可能性があり、実運用に向けた検証は行っていません。安全確保・避難・事業判断その他の防災上の判断に、本リポジトリの内容を用いないでください。日本の地震・火山の公式情報は気象庁（https://www.jma.go.jp/）および各自治体の発表をご確認ください。本リポジトリの内容は現状のまま無保証で提供され、利用により生じたいかなる損害についても作者は責任を負いません。データの権利は Data Attribution 節に記載の各提供元に帰属します。
 
-![Live Map](docs/screenshot.png)
-
 </details>
 
 ## 1. Where it stands / いまの到達点
@@ -32,10 +30,13 @@ It is research, not a warning service.
   <img alt="Gauge from 0.5 (coin toss) to 1.0: now 0.778, goal 0.90" src="docs/img/skill_gauge_light.png">
 </picture>
 
-- **0.778** on the honest axis (every quiet-looking day counted, including days close to other large shocks);
-  0.787474 on the main axis, on which each research step is judged.
+The score is the chance that a day shortly before a first mainshock is ranked above a quiet day
+(0.5 = coin toss, 1.0 = always right).
+
+- **0.778**: every quiet day counted (the stricter count).
+- **0.787**: days near other large quakes left out, the yardstick each research step is judged on.
 - **Goal 0.90**: a line nobody has reached yet for first mainshocks. Distance from now: 0.022 to 0.80, 0.122 to 0.90.
-- 0.5 means no better than a coin toss; the starting point "quakes happen where they happened before" gives 0.753.
+- The starting point "quakes happen where they happened before" gives 0.753.
 
 いまは 0.778（正直軸）、目標は 0.90 です。
 
@@ -87,7 +88,8 @@ with new data and new methods.
   (2,899 of 3,710); the other 811 fall outside them. Cells are 1 degree wide and days are scored in 3-day steps.
 - **Real-time catalogue.** Built only from events as they were published within a day, the model reads about
   0.777 (honest) / 0.7867 (main) instead of 0.778 / 0.787474.
-- **Old 0.90+ numbers.** **Note on the 0.90-0.92 figures in older entries (added 2026-11-19).** The AUCs of about 0.90-0.92 in earlier updates (mostly 55-116, e.g. 0.907265, 0.9207) are *pooled* figures. Most of their skill comes from aftershock positives, so they do not measure skill at forecasting sudden (isolated) mainshocks. Since update 189 the main yardstick is the SUDDEN-ALL axis, where the current working series reads **0.778** on the honest axis (dropped rows counted as negatives) and 0.787474 on the main axis, on which verdicts are read. The goal of 0.90 has not been reached. The older entries are kept unedited.
+- **Old 0.90+ numbers.** The 0.90-0.92 AUCs in older updates (mostly 55-116) are pooled figures carried by aftershocks,
+  not skill at first mainshocks; the goal of 0.90 has not been reached (full note in [docs/RESEARCH.md](docs/RESEARCH.md)).
 
 ## More / 詳しく
 
