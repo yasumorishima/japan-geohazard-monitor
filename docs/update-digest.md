@@ -1217,3 +1217,12 @@ leak; its follow-ups (magnitude scale, near misses, depth classes, quiet-stratum
 passive-microwave and along-track altimetry pilots fail at this size, an Indonesian below-floor reading and
 the Tokai strain redo are not found at this size, and a TabPFN-2 room check (Built with PriorLabs-TabPFN)
 shows no room; a phase-picker validation is in progress (update 199).
+
+The headline stays at 0.778 on the honest axis (0.777844; main axis 0.787474, on which verdicts are read;
+0.122 from 0.90); the arena cells contain 0.781 of the world's first M >= 6 mainshocks of 1990-2024. Small-event
+counts from a machine phase picker do not track the catalogue (single stations and an eight-station associator,
+both falsified). Borehole strain from 15 South-Kanto / Izu stations is not found at this size (0 of 18 Holm) and
+its largest reading is frozen as a prospective test. The early arena's label shift comes from the arena's own
+seeding; the early reading now uses cells known at the cut, and none of the 57 rounds it refused is reversed.
+An extended-arena reading and a real-time arm are frozen for window 37, the joint non-catalogue fields show no
+room with a sized plant, and the window-37 fits were rehearsed from fresh fetches (update 200).
