@@ -181,3 +181,4 @@ MIT
 ## Related (private)
 
 - Forecasting research probe & analysis tooling: <https://github.com/yasumorishima/geohazard-research-private> (private)
+- 🔒 Raw-data analysis rules shared with the Kaggle, SIGNATE and DrivenData competitions / 生データ解析の手法・決まり事（Kaggle・SIGNATE・DrivenData の各コンペと地震解析で共通）: <https://github.com/yasumorishima/kaggle-notes/blob/main/raw-data-analysis.md> (private)
