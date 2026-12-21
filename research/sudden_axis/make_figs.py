@@ -68,12 +68,11 @@ def fig1():
     honest = [r for r in rows if "(honest axis)" in r["arena"]]
     main = [r for r in rows if "(main axis)" in r["arena"]]
     assert len(honest) == 1 and len(main) == 1, "stand.csv needs one honest-axis and one main-axis row"
-    fig.suptitle("Sudden axis (SUDDEN-ALL): isolated M>=6 within 34 days, all 2,280 cells\n"
+    fig.suptitle("First earthquakes in Japan: isolated M>=5.0 within 34 days (rows 1-4; JMA catalogue)\n"
                  "now %.3f on the honest axis (main axis %.3f); the goal is %.2f"
                  % (honest[0]["auc"], main[0]["auc"], GOAL), fontsize=16, x=0.01, ha="left", color=INK)
     style(ax)
-    fig.text(0.01, 0.01, "Positive day: an isolated M>=6 follows within 34 days; negative: no M>=5 within 34 days.\n"
-             "Seen windows were used for selection; the early arena is a second reading.", fontsize=10.5, color=MUTED)
+    fig.text(0.01, 0.01, "Rows marked 'past world stage' use another area, magnitude (M>=6) and catalogue: past records, not comparable with the Japan rows.", fontsize=10.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(os.path.join(HERE, "fig1_where_we_stand.png"), dpi=150)
     plt.close(fig)

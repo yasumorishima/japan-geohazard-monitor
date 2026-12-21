@@ -1226,3 +1226,9 @@ its largest reading is frozen as a prospective test. The early arena's label shi
 seeding; the early reading now uses cells known at the cut, and none of the 57 rounds it refused is reversed.
 An extended-arena reading and a real-time arm are frozen for window 37, the joint non-catalogue fields show no
 room with a sized plant, and the window-37 fits were rehearsed from fresh fetches (update 200).
+
+The research now looks at Japan with Japanese data: isolated M >= 5.0 mainshocks within 34 days in half-degree cells.
+The first state is 0.776 on the honest axis (interval 0.763 to 0.787, 1998-2024), 0.124 from 0.90; a long-run map
+alone reads 0.759. The skill is in where; when is still a coin toss (0.50 inside a cell before its first mainshock).
+JMA phase picks and daily GNSS positions add nothing at this size in the forms tried. World-stage numbers (0.778)
+are past records and are not comparable (update 201).

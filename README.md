@@ -1,11 +1,11 @@
 # Japan Geohazard Monitor
 
-**Can the world's *first* large earthquakes be told apart before they happen?**
-This repository tests that question in the open: how well the first M6+ mainshocks -- shocks with nothing as large
-before them nearby (isolated mainshocks, not aftershocks) -- can be ranked above quiet days in advance.
+**Can Japan's *first* earthquakes be told apart before they happen?**
+This repository tests that question in the open: how well the first M5+ mainshocks in and around Japan -- shocks with
+nothing as large before them nearby (isolated mainshocks, not aftershocks) -- can be ranked above quiet days in advance.
 It is research, not a warning service.
 
-**世界の「一発目」の大地震（それより大きな地震が前に近くで起きていない M6 以上の本震）を、起きる前にどれだけ見分けられるかを検証している研究記録です。予報・警報ではありません。**
+**日本の「一発目」の地震（それより大きな地震が前に近くで起きていない M5 以上の本震）を、日本のデータで、起きる前にどれだけ見分けられるかを検証している研究記録です。予報・警報ではありません。**
 
 > ⚠️ **Disclaimer: this is a research log, not a forecast. / 免責事項: 本リポジトリは研究記録であり、予報ではありません。**
 > Nothing here is an earthquake prediction, warning or advisory. For official information in Japan use the
@@ -27,27 +27,33 @@ It is research, not a warning service.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/skill_gauge_dark.png">
-  <img alt="Gauge from 0.5 (coin toss) to 1.0: now 0.778, goal 0.90" src="docs/img/skill_gauge_light.png">
+  <img alt="Gauge from 0.5 (coin toss) to 1.0: now 0.776, goal 0.90" src="docs/img/skill_gauge_light.png">
 </picture>
 
 The score is the chance that a day shortly before a first mainshock is ranked above a quiet day
 (0.5 = coin toss, 1.0 = always right).
 
-- **0.778**: every quiet day counted (the stricter count).
-- **0.787**: days near other large quakes left out, the yardstick each research step is judged on.
-- **Goal 0.90**: a line nobody has reached yet for first mainshocks. Distance from now: 0.022 to 0.80, 0.122 to 0.90.
-- The starting point "quakes happen where they happened before" gives 0.753.
+- **0.776** (95% interval 0.763 to 0.787): every quiet day counted, tested year by year on 1998-2024 with a model that
+  uses only the Japan Meteorological Agency (JMA) catalogue and only the years before each test.
+- A map of where quakes happened before gives 0.759 on its own.
+- **What works and what does not yet:** the score comes from knowing *where*. *When* is not solved: within one cell,
+  before its first mainshock, the model scores 0.50, a coin toss.
+- **Goal 0.90**: not reached yet. Distance from now: 0.024 to 0.80, 0.124 to 0.90.
 
-いまは 0.778（正直軸）、目標は 0.90 です。
+いまは 0.776（正直軸）、目標は 0.90 です。「どこで」は見え始めていますが、「いつ」はまだ偶然と同じです。
 
-## 2. What the map looks like / 地図で見る
+*Since 2026-12-21 the research looks at Japan with Japanese data. Before that it used a world stage (first M6+
+mainshocks, 0.778). The two stages differ in area, magnitude and catalogue, so their scores cannot be compared.*
+/ 2026-12-21 から日本に絞りました。以前の世界の数字（0.778）とは比べられません。
+
+## 2. What the problem looks like (earlier world stage) / 地図で見る（以前の世界の舞台）
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/activity_map_dark.gif">
   <img alt="Animated world map 2019-2024: blue cells by past M5+ activity, orange dots where first M6+ mainshocks struck" src="docs/img/activity_map_light.gif">
 </picture>
 
-Each frame is one month, 2019-2024. Blue cells are the 1-degree cells the research watches (cells with at least two
+Each frame is one month, 2019-2024. Blue cells are the 1-degree cells the world stage watched (cells with at least two
 M5+ shocks in 1970-1984), shaded by **a simple activity-based score drawn here for illustration only** -- the number of
 M5+ shocks in the cell in the previous 10 years, from the USGS ComCat catalogue (public domain). It is *not* the
 research model. Orange dots are first (isolated) M6+ mainshocks of that month; faded dots are from the two months
@@ -68,7 +74,7 @@ scores come from periods the models never saw. Every result is recorded, includi
 
 答えが出る前にルールと予測を封印し、まだ見ていない期間で採点します。
 
-## 4. What was tried and did not help / 効かなかったもの
+## 4. What was tried and did not help so far / まだ効いていないもの
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/tested_sources_dark.png">
@@ -78,16 +84,18 @@ scores come from periods the models never saw. Every result is recorded, includi
 Satellites, the ionosphere, ocean height and temperature, gravity, gas, the atmosphere and more were each tested for
 a signal before first mainshocks. None showed one big enough to be worth a full test at the sizes measured.
 A "no" is a result too: it tells the next researcher where the hint is *not* at this size, and the search continues
-with new data and new methods.
+with new data and new methods. These 70 readings belong to the earlier world stage. On the Japan stage two sources have
+been read so far, JMA phase picks and daily GNSS positions; neither improved the score in the form tried.
 
-衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。
+衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。これは以前の世界の舞台での結果です。日本の舞台では、気象庁の検測値と GNSS の日ごとの座標の 2 つを読み、試した形ではまだ改善していません。
 
 ## 5. Read this before quoting a number / 数字を引用する前に
 
-- **Scope.** The 2,280 watched cells contain 0.781 of the world's first M6+ mainshocks of 1990-2024
-  (2,899 of 3,710); the other 811 fall outside them. Cells are 1 degree wide and days are scored in 3-day steps.
-- **Real-time catalogue.** Built only from events as they were published within a day, the model reads about
-  0.777 (honest) / 0.7867 (main) instead of 0.778 / 0.787474.
+- **Scope.** The 1,032 watched cells contain 0.935 of the first M5+ mainshocks around Japan. Cells are 0.5 degrees wide
+  and days are scored in 3-day steps; a day counts as "before" when a first mainshock follows within 34 days.
+- **Uneven by region.** Kanto-Izu reads 0.719 and Chubu-Kinki 0.701, below the average.
+- **Final catalogue.** The score uses the JMA catalogue as finally revised, not as it stood on each day.
+- **World-stage numbers** (0.778 / 0.787 and everything up to update 200) are past records.
 - **Old 0.90+ numbers.** The 0.90-0.92 AUCs in older updates (mostly 55-116) are pooled figures carried by aftershocks,
   not skill at first mainshocks; the goal of 0.90 has not been reached (full note in [docs/RESEARCH.md](docs/RESEARCH.md)).
 

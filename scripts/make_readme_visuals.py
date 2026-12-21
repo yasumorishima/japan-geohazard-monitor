@@ -2,7 +2,7 @@
 """Pictures for the top README (plain-language overview of the sudden-earthquake research).
 
 Writes, under docs/img/ (each in a light and a dark version):
-  skill_gauge_{light,dark}.png     where the skill stands: chance level 0.5, now 0.778 (honest axis), goal 0.90
+  skill_gauge_{light,dark}.png     where the skill stands: chance level 0.5, now 0.776 (Japan, honest axis), goal 0.90
   activity_map_{light,dark}.gif    animated world map 2019-2024: a SIMPLE ACTIVITY-BASED SCORE (for illustration
                                    only, not the research model) and where first (isolated) M>=6 mainshocks happened
   fair_test_{light,dark}.png       how predictions are checked: sealed before the answer, scored on unseen periods
@@ -51,7 +51,7 @@ FDSN = ("https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&starttime={
 LAND = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_land.geojson"
 
 # numbers shown in the gauge (copied from research/sudden_axis/stand.csv, checked below)
-HONEST, MAIN, START, GOAL = 0.777844, 0.787474, 0.752753, 0.90
+HONEST, START, GOAL = 0.7758, 0.7589, 0.90
 
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", ink2="#666666", grid="#e7e7e7", axis="#c2c2c2", land="#eeeeec",
@@ -165,23 +165,20 @@ def gauge(th, mode):
                                 fc=th["blue"], ec="none", mutation_aspect=0.5))
     ax.plot([GOAL, GOAL], [-0.16, 0.30], color=th["orange"], lw=3, solid_capstyle="round")
     ax.text(lo_, 0.36, "0.5\ncoin toss", ha="left", va="bottom", color=th["ink2"], fontsize=11)
-    ax.text(HONEST, 0.36, "now  0.778", ha="center", va="bottom", color=th["ink"], fontsize=15, fontweight="bold")
-    ax.text(GOAL, 0.36, "goal  0.90\nnot reached by anyone yet", ha="center", va="bottom", color=th["ink"],
+    ax.text(HONEST, 0.36, "now  0.776", ha="center", va="bottom", color=th["ink"], fontsize=15, fontweight="bold")
+    ax.text(GOAL, 0.36, "goal  0.90\nnot reached yet", ha="center", va="bottom", color=th["ink"],
             fontsize=11)
     ax.text(hi_, 0.36, "1.0\nperfect", ha="right", va="bottom", color=th["ink2"], fontsize=11)
     ax.plot([START, START], [-0.16, -0.24], color=th["ink2"], lw=1.5)
-    ax.plot([MAIN, MAIN], [-0.16, -0.24], color=th["ink2"], lw=1.5)
-    ax.text(START + 0.004, -0.27, "0.753  starting point:\n'quakes happen where\nthey happened before'",
+    ax.text(START + 0.004, -0.27, "0.759  a map of where\nquakes happened before",
             ha="right", va="top", color=th["ink2"], fontsize=10)
-    ax.text(MAIN - 0.004, -0.27, "0.787  same model on the main axis\n(days near other large quakes\nleft out)",
-            ha="left", va="top", color=th["ink2"], fontsize=10)
     ax.set_xlim(0.49, 1.01)
     ax.set_ylim(-0.85, 0.85)
     ax.axis("off")
-    fig.suptitle("How well are first large earthquakes told apart in advance?", x=0.02, ha="left",
+    fig.suptitle("How well are first earthquakes in Japan told apart in advance?", x=0.02, ha="left",
                  fontsize=15, fontweight="bold", color=th["ink"])
-    fig.text(0.02, 0.02, "Score = chance that a day shortly before a first M6+ mainshock ranks above a quiet day\n"
-             "(ROC AUC; 2,280 one-degree cells worldwide, 25 past test periods).", fontsize=9.5, color=th["ink2"])
+    fig.text(0.02, 0.02, "Score = chance that a day shortly before a first M5+ mainshock ranks above a quiet day\n"
+             "(ROC AUC; 1,032 half-degree cells around Japan, tested year by year 1998-2024).", fontsize=9.5, color=th["ink2"])
     fig.subplots_adjust(left=0.02, right=0.98, top=0.87, bottom=0.12)
     fig.savefig(os.path.join(OUT, "skill_gauge_%s.png" % mode))
     plt.close(fig)
@@ -360,15 +357,19 @@ def activity_map(th, mode, ev, polys, first):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache_readme_visuals"))
+    ap.add_argument("--gauge-only", action="store_true", help="redraw the gauge only (no ComCat fetch)")
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
     os.makedirs(OUT, exist_ok=True)
 
     with open(os.path.join(ROOT, "research", "sudden_axis", "stand.csv"), newline="", encoding="utf-8") as f:
         stand = {r["arena"]: float(r["auc"]) for r in csv.DictReader(f)}
-    assert abs(stand["Day-level model DMBHFI (honest axis)"] - HONEST) < 1e-9, "stand.csv honest axis moved"
-    assert abs(stand["Day-level model DMBHFI (main axis)"] - MAIN) < 1e-9, "stand.csv main axis moved"
-    assert abs(stand["Starting point N0"] - START) < 1e-9, "stand.csv N0 moved"
+    assert abs(stand["Japan: JMA catalogue model CAT (honest axis)"] - HONEST) < 1e-9, "stand.csv honest axis moved"
+    assert abs(stand["Japan: long-run map of past quakes"] - START) < 1e-9, "stand.csv long-run map moved"
+    if a.gauge_only:
+        for mode, th in THEMES.items():
+            gauge(th, mode)
+        return
 
     t, la, lo, mg = catalogue(a.cache)
     print("ComCat M>=5 events %d" % len(t), flush=True)
