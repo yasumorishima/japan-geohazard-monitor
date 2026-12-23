@@ -1232,3 +1232,11 @@ The first state is 0.776 on the honest axis (interval 0.763 to 0.787, 1998-2024)
 alone reads 0.759. The skill is in where; when is still a coin toss (0.50 inside a cell before its first mainshock).
 JMA phase picks and daily GNSS positions add nothing at this size in the forms tried. World-stage numbers (0.778)
 are past records and are not comparable (update 201).
+
+The Japan number is now 0.781 on the honest axis (2003-2024; 0.777 on the same years before), 0.119 from 0.90. The gain
+comes from small earthquakes in the JMA catalogue. Two years nobody had read, 2025-2026, give 0.790 (interval 0.746 to
+0.829): the number holds. Within one cell, before its first mainshock, timing reads 0.55 instead of 0.50. Combined models
+read up to 0.796 on seen years but gain nothing on 2025-2026 and are not quoted. About forty readings of other Japanese
+data (sea, weather, ionosphere, geomagnetism, GNSS, slow earthquakes, ground vibration, geology and more) are not found
+at this size: on average they equal copies with shifted years or places. What is missing is which year a cell fires
+(update 202).

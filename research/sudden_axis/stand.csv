@@ -1,6 +1,8 @@
 arena,detail,auc,note
-Japan: JMA catalogue model CAT (honest axis),"1,032 half-degree cells, 1998-2024",0.7758,"headline: isolated M>=5.0 within 34 days; interval 0.763-0.787 (round 1212)"
-Japan: same model (main axis),"1,032 half-degree cells, 1998-2024",0.7764,"quiet days near other large quakes left out (round 1212)"
+Japan: catalogue + small earthquakes J (honest axis),"1,032 half-degree cells, 2003-2024",0.7806,"headline: isolated M>=5.0 within 34 days (round 1245)"
+Japan: same model J on untouched years,"1,032 half-degree cells, 2025-2026",0.7899,"honest axis, provisional daily lists; interval 0.746-0.829 (round 1321)"
+Japan: first catalogue model CAT (honest count),"1,032 half-degree cells, 1998-2024",0.7758,"interval 0.763-0.787 (round 1212)"
+Japan: first model CAT (main axis),"1,032 half-degree cells, 1998-2024",0.7764,"quiet days near other large quakes left out (round 1212)"
 Japan: long-run map of past quakes,"1,032 half-degree cells, 1998-2024",0.7589,"where quakes happened before, no timing (round 1212)"
 Japan: label rule only,"1,032 half-degree cells, 1998-2024",0.538,"knows only how a first mainshock is defined (round 1212)"
 Past world stage: DMBHFI (honest count),"2,280 cells, 25 seen windows",0.777844,"past record, isolated M>=6: dropped rows counted as negatives (round 909)"

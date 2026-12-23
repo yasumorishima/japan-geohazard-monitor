@@ -19,7 +19,7 @@ Real-time monitoring dashboard for Japan's geophysical activity — earthquakes,
 ## Sudden-earthquake axis at a glance
 
 > **Since 2026-12-21 (update 201) the main question is Japan:** isolated M >= 5.0 mainshocks in 1,032 half-degree cells,
-> JMA catalogue, now **0.776** on the honest axis (1998-2024). The text below describes the earlier world stage; its
+> JMA catalogue, now **0.781** on the honest axis (2003-2024) and 0.790 on the untouched years 2025-2026 (update 202). The text below describes the earlier world stage; its
 > numbers are past records and are not comparable with the Japan number.
 
 > **Note on the 0.90-0.92 figures in older entries (added 2026-11-19).** The AUCs of about 0.90-0.92 in earlier updates (mostly 55-116, e.g. 0.907265, 0.9207) are *pooled* figures. Most of their skill comes from aftershock positives, so they do not measure skill at forecasting sudden (isolated) mainshocks. Since update 189 the main yardstick is the SUDDEN-ALL axis, where the current working series reads **0.778** on the honest axis (dropped rows counted as negatives) and 0.787474 on the main axis, on which verdicts are read. The goal of 0.90 has not been reached. The older entries are kept unedited.
