@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本の地震 3D地図</title>
+<meta name="claude:search" content="日本付近で1983年から2024年に起きたマグニチュード4以上の地震 43,880回を、深さも含めて立体で見る3D地図。指やマウスで回し、東北・伊豆小笠原・九州の断面、年の再生、大きさの絞り込みができる。深い青緑の地に点で震源を描く。震源分布図、プレートの沈み込みの可視化、earthquake 3D map とも呼べる。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06272b;--panel:#0b353a;--line:#2a5a5f;--ink:#eef8f6;--sub:#a9cbc9;--first:#ff7350;--s:#d8f5f0;--d:#2f9ea3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+#stage{position:relative;height:min(74vh,760px);min-height:440px}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#c:active{cursor:grabbing}
+header{position:absolute;left:max(4vw,16px);top:18px;right:16px;max-width:900px;pointer-events:none}
+h1{margin:0;font-size:clamp(26px,3.5vw,38px);line-height:1.15;font-weight:700;text-wrap:balance;text-shadow:0 0 14px var(--bg),0 0 4px var(--bg)}
+header p{margin:8px 0 0;color:var(--sub);text-shadow:0 0 8px var(--bg),0 0 3px var(--bg)}
+#key{position:absolute;left:max(4vw,16px);bottom:14px;font-size:14px;color:var(--sub);pointer-events:none;display:flex;flex-wrap:wrap;gap:4px 18px;right:16px;text-shadow:0 0 6px var(--bg)}
+#key i{display:inline-block;vertical-align:-1px;margin-inline-end:6px}
+.ramp{width:84px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--s),var(--d))}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--first)}
+#yr{position:absolute;right:max(4vw,16px);bottom:42px;font-size:clamp(34px,6vw,60px);font-weight:700;line-height:1;pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 0 12px var(--bg)}
+#tip{position:absolute;pointer-events:none;background:#fff;color:#0b2b2e;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.45;display:none;max-width:240px;z-index:2}
+#tip b{display:block;font-size:16px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);pointer-events:none;padding:16px;text-align:center}
+.band{padding:22px max(4vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+#ctl{background:var(--panel)}
+#ctl .in{display:grid;gap:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{color:var(--sub);flex:none;width:5.5em}
+button{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
+button:hover{border-color:var(--sub)}
+button[aria-pressed=true]{background:var(--ink);color:#08292d;border-color:var(--ink);font-weight:700}
+#f1[aria-pressed=true]{background:var(--first);border-color:var(--first);color:#2a0c04}
+:focus-visible{outline:3px solid var(--first);outline-offset:2px}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:var(--ink);max-width:520px}
+#play{width:7em}
+#note{margin:0;min-height:3.2em;max-width:44em}
+#cnt{color:var(--sub)}
+h1 span,h2 span{display:inline-block}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:0 0 8px;text-wrap:balance}
+.lead{max-width:42em;margin:0 0 20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 56px}
+.b{display:grid;grid-template-columns:6.2em 1fr;gap:4px 10px;align-items:center;margin:0 0 12px}
+.b small{grid-column:1;color:var(--sub);font-size:13px}
+.b div{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:14px}
+.b div i{height:14px;border-radius:0 4px 4px 0;background:var(--d);flex:none;min-width:2px}
+.b div.o i{background:var(--first)}
+#yb{display:grid;grid-template-columns:repeat(42,1fr);gap:2px;height:190px;align-items:end}
+#yb i{background:var(--d);border-radius:3px 3px 0 0;min-height:1px}
+#fb{display:grid;grid-template-columns:repeat(42,1fr);gap:2px;height:54px;align-items:end;margin-top:22px}
+#fb i{background:var(--first);border-radius:3px 3px 0 0}
+#yb i:hover,#fb i:hover{background:var(--ink)}
+.ax{display:flex;justify-content:space-between;color:var(--sub);font-size:13px}
+.cap{font-size:14px;margin:0 0 6px}
+#yo{min-height:1.6em;font-size:14px;color:var(--sub);margin:8px 0 0}
+footer{color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+footer p{max-width:62em;margin:0 0 8px}
+@media(max-width:560px){.row>span{width:100%}#yr{bottom:64px}header p{font-size:14px}}
+</style></head><body>
+<section id="stage">
+<canvas id="c" aria-label="日本付近の震源の3D表示。ドラッグで回転、2本指またはホイールで拡大"></canvas>
+<header><h1><span>日本の地下では、</span><span>沈むプレートに沿って</span><span>地震が起きている</span></h1><p id="sub">1983〜2024年、マグニチュード4以上。点の1つ1つが地震です。ドラッグで回せます。</p></header>
+<div id="yr" hidden></div>
+<div id="key"><span><i class="ramp"></i>浅い → 深い（0〜600km）</span><span><i class="dot"></i>最初の地震（M5以上）</span></div>
+<div id="tip"></div><div id="msg">震源データを読み込んでいます…</div>
+</section>
+<section id="ctl" class="band"><div class="in">
+<div class="row" id="views"><span>見る場所</span></div>
+<p id="note"></p>
+<div class="row"><span>年</span><button id="play">▶ 再生</button><input id="year" type="range" min="1983" max="2024" value="2024" aria-label="この年まで表示"><output id="yo2" for="year">1983〜2024年</output></div>
+<div class="row" id="mags"><span>大きさ</span></div>
+<div class="row"><span>しぼる</span><button id="f1" aria-pressed="false">最初の地震だけ</button><span id="cnt" style="width:auto"></span></div>
+</div></section>
+<section class="band" style="padding-block:44px"><div class="in two">
+<div><h2><span>2011年でも、「最初の地震」は</span><span>ほとんど増えていない</span></h2>
+<p class="lead">2011年のM4以上は6,183回で、多くは東北沖の大地震のあとに続いた地震です。いっぽう最初の地震は74回で、ほかの年（42〜70回）と大きくは変わりません。研究で当てたいのは、この「最初の地震」です。</p>
+<p class="cap">M4以上の回数（1年ごと）</p><div id="yb"></div>
+<p class="cap" style="margin-top:18px">そのうち最初の地震（M5以上、目盛りは別）</p><div id="fb" style="margin-top:0"></div>
+<div class="ax"><span>1983</span><span>2003</span><span>2024</span></div><p id="yo">棒にふれると、その年の回数が出ます。</p></div>
+<div><h2><span>最初の地震の4つに1つあまりは、</span><span>深さ70kmより下</span></h2>
+<p class="lead">「最初の地震」とは、近くで少し前に同じか、より大きい地震が起きていないM5以上の地震のことです。前ぶれになる大きな地震がないので、予測がとくに難しい相手です。</p>
+<div id="dep"></div></div>
+</div></section>
+<footer class="band"><div class="in">
+<p>出典：気象庁「地震月報（カタログ編）」の震源データを加工して作成。海岸線は Natural Earth。</p>
+<p>横と深さは同じ縮尺です（深さを強調していません）。北緯23〜47度、東経121〜149度の範囲。沖合の遠い場所では、昔のM4台に記録もれがあります。「最初の地震」の判定は、地震の大きさごとに決めた距離と日数（Gardner–Knopoff の表）によります。</p>
+<p>これは過去に起きた地震の記録で、これからの地震の予測ではありません。</p>
+<p><a style="color:inherit" href="https://github.com/yasumorishima/japan-geohazard-monitor">研究の記録（GitHub）を見る</a></p>
+</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('ja-JP');
+const YR=[[1983,978,70],[1984,585,57],[1985,542,59],[1986,537,49],[1987,604,66],[1988,533,49],[1989,756,59],[1990,617,63],[1991,513,42],[1992,803,68],[1993,781,54],[1994,1552,69],[1995,1307,56],[1996,782,46],[1997,718,57],[1998,705,47],[1999,665,56],[2000,1610,55],[2001,842,68],[2002,915,64],[2003,1100,66],[2004,1066,60],[2005,1024,56],[2006,746,50],[2007,894,67],[2008,929,68],[2009,784,58],[2010,1105,65],[2011,6183,74],[2012,1502,47],[2013,1095,66],[2014,888,64],[2015,1045,58],[2016,1123,58],[2017,787,63],[2018,948,69],[2019,876,60],[2020,893,57],[2021,1006,63],[2022,1091,67],[2023,942,62],[2024,1508,66]],DEP=[['0〜30km',18848,906],['30〜70km',17879,914],['70〜300km',5014,428],['300km〜',2139,270]];
+const CITY={札幌:[435,798],仙台:[425,263],東京:[333,-28],名古屋:[83,-91],大阪:[-46,-146],福岡:[-519,-253],那覇:[-833,-1056],鹿児島:[-516,-480],金沢:[58,62],小笠原:[615,-973],釧路:[682,807],高知:[-229,-268]};
+// 断面: c=中心, az=見る向き(北から時計回り), w=厚みの半分, l=幅の半分, u=上下の中心
+const V={
+ all:{n:'日本全体',cam:[420,1300,2250],t:[-20,-230,60],note:'斜め上から見た日本です。白い点は浅い地震、青緑の点ほど深い地震です。日本海溝から西へ向かって、点がだんだん深くなっています。'},
+ top:{n:'真上から',cam:[0,2700,1],t:[0,0,0],note:'ふつうの地図と同じ見え方です。これだと、浅い地震と深い地震が重なって見分けにくくなります。'},
+ toh:{n:'東北の断面',c:[330,320],az:0,w:110,l:620,note:'宮城・岩手あたりを南から輪切りで見ています。右が太平洋です。太平洋プレートが、右の海溝から左下へ、日本海の下まで沈み込む形が見えます。'},
+ ogs:{n:'伊豆・小笠原の断面',c:[520,-820],az:0,w:220,l:620,note:'小笠原あたりの輪切りです。同じ太平洋プレートでも、ここでは急な角度で落ち込み、深さ500km前後まで地震が起きています。'},
+ kyu:{n:'九州の断面',c:[-430,-480],az:25,w:150,l:560,note:'九州を南西側から見た輪切りです。右のフィリピン海プレートが九州の下へ沈み込み、地震はだいたい深さ200kmまでに集まっています。'}};
+let view='all',minM=40,first=false,year=2024,playing=false,D=null,N=0;
+const press=(b,s)=>b.setAttribute('aria-pressed',s);
+for(const k in V){const b=document.createElement('button');b.textContent=V[k].n;b.id='v-'+k;b.onclick=()=>go(k);$('views').append(b)}
+for(const m of [40,50,60,70]){const b=document.createElement('button');b.textContent='M'+m/10+'以上';b.id='m-'+m;b.onclick=()=>{minM=m;upd()};$('mags').append(b)}
+// 下の図
+const mx=Math.max(...YR.map(r=>r[1])),mf=Math.max(...YR.map(r=>r[2]));
+$('yb').innerHTML=YR.map(r=>`<i data-y="${r[0]}" style="height:${r[1]/mx*100}%"></i>`).join('');
+$('fb').innerHTML=YR.map(r=>`<i data-y="${r[0]}" style="height:${r[2]/mf*100}%"></i>`).join('');
+for(const e of ['yb','fb'])for(const ev of ['pointerover','click'])$(e).addEventListener(ev,x=>{const r=YR[x.target.dataset.y-1983];if(r)$('yo').textContent=`${r[0]}年：M4以上 ${fmt(r[1])}回、最初の地震 ${r[2]}回`});
+$('dep').innerHTML=DEP.map(d=>`<div class="b"><span>${d[0]}</span><div><i style="width:${d[1]/18848*62}%"></i>${fmt(d[1])}回</div><small>最初の地震</small><div class="o"><i style="width:${d[2]/18848*62}%"></i>${d[2]}回</div></div>`).join('');
+
+let R3=null;
+function init(){
+ const T=THREE,cv=$('c'),r=new T.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x06272b);
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,10,12000),ct=new T.OrbitControls(cam,cv);
+ ct.enableDamping=true;ct.dampingFactor=.12;ct.minDistance=250;ct.maxDistance=5000;
+ const U={t:{value:99999},m:{value:40},f:{value:0},px:{value:1},on:{value:0},c:{value:new T.Vector2()},n:{value:new T.Vector2(0,1)},w:{value:1e9},l:{value:1e9},fl:{value:0}};
+ const mat=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec3 a;uniform float t,m,f,px,on,w,l,fl;uniform vec2 c,n;varying vec3 k;varying float d;
+ void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;vec2 q=vec2(position.x,-position.z)-c;
+ bool ok=a.x<=t&&a.y>=m-.5&&(f<.5||a.z>.5);if(on>.5)ok=ok&&abs(dot(q,n))<w&&abs(q.x*n.y-q.y*n.x)<l;
+ float s=pow(1.62,a.y/10.-4.)*6.2;if(a.z>.5)s*=1.12;float g=(fl>.5&&t-a.x<200.)?1.+1.6*(1.-(t-a.x)/200.):1.;
+ gl_PointSize=ok?clamp(s*g*px/-p.z*1000.,1.6,90.):0.;if(!ok)gl_Position=vec4(9.,9.,9.,1.);
+ float e=clamp(-position.y/600.,0.,1.);k=a.z>.5?vec3(1.,.45,.314):mix(vec3(.85,.96,.94),vec3(.14,.58,.61),pow(e,.55));d=a.y;}`,
+ fragmentShader:`varying vec3 k;varying float d;void main(){float q=length(gl_PointCoord-.5);if(q>.5)discard;gl_FragColor=vec4(q>.41&&d>49.?k*.35:k,1.);}`});
+ const g=new T.BufferGeometry(),p=new Float32Array(N*3),a=new Float32Array(N*3);
+ for(let i=0;i<N;i++){p[i*3]=D.x[i];p[i*3+1]=-D.z[i];p[i*3+2]=-D.y[i];a[i*3]=D.t[i];a[i*3+1]=D.m[i];a[i*3+2]=D.f[i]}
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('a',new T.BufferAttribute(a,3));
+ const pts=new T.Points(g,mat);pts.frustumCulled=false;sc.add(pts);
+ const seg=(v,c,o)=>{const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(v,3));const s=new T.LineSegments(h,new T.LineBasicMaterial({color:c,transparent:true,opacity:o}));sc.add(s);return s};
+ const cl=[];for(const L of COAST)for(let i=1;i<L.length;i++)cl.push(L[i-1][0],0,-L[i-1][1],L[i][0],0,-L[i][1]);const coast=seg(cl,0xffffff,.9);
+ const lab=(s,x,y,z,h,col)=>{const c=document.createElement('canvas'),q=c.getContext('2d'),F='700 44px "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif';q.font=F;c.width=q.measureText(s).width+20;c.height=60;q.font=F;q.lineWidth=9;q.strokeStyle='#06272b';q.lineJoin='round';q.strokeText(s,10,45);q.fillStyle=col;q.fillText(s,10,45);
+  const S=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false,transparent:true,sizeAttenuation:false}));S.scale.set(h*c.width/60,h,1);S.position.set(x,y,z);S.renderOrder=5;return S};
+ const cities=new T.Group();for(const n in CITY){if(n=='金沢'||n=='高知'||n=='名古屋')continue;const[x,y]=CITY[n],s=lab(n,x,14,-y,.033,'#ffffff');s.center.set(.5,0);s.userData=[x,y];cities.add(s)}sc.add(cities);
+ let frame=null;
+ function mkFrame(v){if(frame)sc.remove(frame);frame=new T.Group();const G=[];let P;
+  if(v.c){const A=v.az*Math.PI/180,rx=Math.cos(A),ry=-Math.sin(A),fx=Math.sin(A),fy=Math.cos(A);P=(s,b)=>[v.c[0]+rx*s+fx*b,v.c[1]+ry*s+fy*b];
+   for(const z of [0,200,400,600]){const a=P(-v.l,v.w),b=P(v.l,v.w);G.push(a[0],-z,-a[1],b[0],-z,-b[1]);frame.add(lab(z?z+'km':'地表',a[0],-z,-a[1],.03,'#a9cbc9'))}}
+  else{const x0=-1300,x1=1150,y0=-1400,y1=1250;for(const z of [200,400,600]){G.push(x0,-z,-y1,x1,-z,-y1,x0,-z,-y1,x0,-z,-y0);frame.add(lab(z+'km',x0,-z,-y0,.03,'#a9cbc9'))}
+   for(const[x,y]of[[x0,y1],[x1,y1],[x0,y0]])G.push(x,0,-y,x,-600,-y)}
+  const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(G,3));frame.add(new T.LineSegments(h,new T.LineBasicMaterial({color:0x4d8a8f})));sc.add(frame)}
+ let an=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ function fly(v){let p,t;if(v.c){const A=v.az*Math.PI/180,k=Math.max(1,1.4/cam.aspect);t=[v.c[0],-270,-v.c[1]];const q=1620*k;p=[t[0]-Math.sin(A)*q,-190,t[2]+Math.cos(A)*q]}
+  else{const k=Math.max(1.12,1.3/cam.aspect);t=v.t;p=v.cam.map((x,i)=>t[i]+x*k)}
+  const a=[cam.position.clone(),ct.target.clone(),new T.Vector3(...p),new T.Vector3(...t)];an={a,s:still||!R3?-1e9:performance.now()};
+  U.on.value=v.c?1:0;coast.material.opacity=v.c?.3:.9;if(v.c){const A=v.az*Math.PI/180;U.c.value.set(...v.c);U.n.value.set(Math.sin(A),Math.cos(A));U.w.value=v.w;U.l.value=v.l}
+  for(const s of cities.children){const[x,y]=s.userData;s.visible=!v.c||inSec(v,x,y,1.0)}mkFrame(v)}
+ function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const off=w<600?30:55;cam.setViewOffset(w,h,0,-off,w,h);cam.updateProjectionMatrix();U.px.value=r.getPixelRatio()*h/760}
+ const ro=new ResizeObserver(()=>{size()});ro.observe($('stage'));size();
+ ct.addEventListener('start',()=>{an=null;$('tip').style.display='none'});
+ function loop(n){requestAnimationFrame(loop);if(playing)tick(n);
+  if(an){let k=Math.min(1,(n-an.s)/900);k=k*k*(3-2*k);cam.position.lerpVectors(an.a[0],an.a[2],k);ct.target.lerpVectors(an.a[1],an.a[3],k);if(k>=1)an=null}
+  ct.update();r.render(sc,cam)}
+ R3={U,fly:null,cam,cv};fly(V[view]);R3.fly=fly;requestAnimationFrame(loop);
+ // ふれた点の説明
+ let down=null;const hit=e=>{const b=cv.getBoundingClientRect(),mxx=e.clientX-b.left,my=e.clientY-b.top,M=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements;let best=-1,bz=1e9,bd=e.pointerType=='touch'?18:9;const W=b.width/2,H=b.height/2;let bs=1e9;
+  for(let i=0;i<N;i++){if(!vis(i))continue;const x=D.x[i],y=-D.z[i],z=-D.y[i],w=M[3]*x+M[7]*y+M[11]*z+M[15];if(w<=0)continue;const px=(M[0]*x+M[4]*y+M[8]*z+M[12])/w*W+W-mxx,py=H-(M[1]*x+M[5]*y+M[9]*z+M[13])/w*H-my,d=Math.hypot(px,py),rad=Math.max(bd,Math.pow(1.62,D.m[i]/10-4)*3.1*b.height/760*1000/w);if(d<rad){const s=d+w*.004;if(s<bs){bs=s;best=i}}}
+  const t=$('tip');if(best<0){t.style.display='none';return}
+  const i=best,dt=new Date(Date.UTC(1983,0,1)+D.t[i]*864e5);let cn='',cd=1e9;for(const n in CITY){const q=Math.hypot(CITY[n][0]-D.x[i],CITY[n][1]-D.y[i]);if(q<cd){cd=q;cn=n}}
+  t.textContent='';const B=document.createElement('b');B.textContent=`マグニチュード ${(D.m[i]/10).toFixed(1)}`;t.append(B,`${dt.getUTCFullYear()}年${dt.getUTCMonth()+1}月${dt.getUTCDate()}日`,document.createElement('br'),`深さ ${D.z[i]}km、${cn}から約${Math.round(cd/10)*10}km`);if(D.f[i])t.append(document.createElement('br'),'最初の地震');
+  t.style.display='block';t.style.left=Math.min(mxx+14,b.width-t.offsetWidth-8)+'px';t.style.top=Math.max(8,Math.min(my+14,b.height-t.offsetHeight-8))+'px'};
+ let last=0;cv.addEventListener('pointermove',e=>{if(e.pointerType=='touch'||e.buttons||performance.now()-last<50)return;last=performance.now();hit(e)});
+ cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6)hit(e)});cv.addEventListener('pointerleave',()=>$('tip').style.display='none');
+}
+const dayEnd=y=>(Date.UTC(y+1,0,1)-Date.UTC(1983,0,1))/864e5-1;
+let now=dayEnd(2024);
+function inSec(v,x,y){const A=v.az*Math.PI/180,q=[x-v.c[0],y-v.c[1]];return Math.abs(q[0]*Math.sin(A)+q[1]*Math.cos(A))<v.w&&Math.abs(q[0]*Math.cos(A)-q[1]*Math.sin(A))<v.l}
+const vis=i=>D.t[i]<=now&&D.m[i]>=minM&&(!first||D.f[i])&&(!V[view].c||inSec(V[view],D.x[i],D.y[i]));
+function count(){let n=0;for(let i=0;i<N;i++)if(vis(i))n++;$('cnt').textContent=`いま見えている地震：${fmt(n)}回`}
+function upd(){for(const k in V)press($('v-'+k),k==view);for(const m of [40,50,60,70])press($('m-'+m),m==minM);press($('f1'),first);$('note').textContent=V[view].note;
+ $('year').value=year;$('yo2').textContent=year==1983?'1983年':`1983〜${year}年`;$('play').textContent=playing?'■ 止める':'▶ 再生';$('yr').hidden=!playing;$('yr').textContent=year;
+ if(R3){const U=R3.U;U.t.value=now;U.m.value=minM;U.f.value=first?1:0;U.fl.value=playing?1:0;count()}}
+function go(k){view=k;$('tip').style.display='none';if(R3)R3.fly(V[k]);upd()}
+let t0=0;const SP=15340/42e3;
+function tick(n){if(!t0)t0=n-now/SP;now=(n-t0)*SP;const y=Math.min(2024,1983+Math.floor(now/365.25));if(now>=dayEnd(2024)){now=dayEnd(2024);playing=false;t0=0;year=2024;upd();return}
+ R3.U.t.value=now;if(y!=year){year=y;upd()}}
+$('play').onclick=()=>{if(!R3)return;playing=!playing;t0=0;if(playing){if(now>=dayEnd(2024)-1){now=0;year=1983}}else now=dayEnd(year);upd()};
+$('year').oninput=e=>{playing=false;t0=0;year=+e.target.value;now=dayEnd(year);upd()};
+$('f1').onclick=()=>{first=!first;if(first&&minM<50)minM=50;upd()};
+upd();
+let COAST;
+(async()=>{try{
+ if(!window.THREE)throw 'lib';
+ const g=async u=>{const r=await fetch(u);if(!r.ok)throw u;return r};
+ const [q,c]=await Promise.all([g('quakes.csv').then(async r=>{const rd=r.body.getReader(),de=new TextDecoder();let s='',n=0;for(;;){const{done,value}=await rd.read();if(done)break;n+=value.length;s+=de.decode(value,{stream:true});$('msg').textContent=`震源データを読み込んでいます… ${Math.round(n/1024)}KB`}return s}),g('coast.json').then(r=>r.json())]);
+ COAST=c;const L=q.trim().split('\n');N=L.length-1;const K=()=>new Float32Array(N);D={t:K(),x:K(),y:K(),z:K(),m:K(),f:K()};
+ for(let i=0;i<N;i++){const v=L[i+1].split(',');D.t[i]=v[0];D.x[i]=v[1];D.y[i]=v[2];D.z[i]=v[3];D.m[i]=v[4];D.f[i]=v[5]}
+ try{await Promise.race([document.fonts.load('700 44px "Zen Kaku Gothic New"','札仙東大福那鹿小釧地'),new Promise(r=>setTimeout(r,2500))])}catch{}
+ init();$('msg').remove();upd();
+}catch(e){console.error(e);$('msg').textContent='3Dを表示できませんでした。ブラウザを新しくするか、別のブラウザで開いてください。下のグラフは見られます。'}})();
+}</script></body></html>
