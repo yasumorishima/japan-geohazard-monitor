@@ -46,6 +46,19 @@ The score is the chance that a day shortly before a first mainshock is ranked ab
 mainshocks, 0.778). The two stages differ in area, magnitude and catalogue, so their scores cannot be compared.*
 / 2026-12-21 から日本に絞りました。以前の世界の数字（0.778）とは比べられません。
 
+## Japan's earthquakes in 3D / 日本の地震を立体で見る
+
+![Rotating 3D view of 43,880 M4+ earthquakes under Japan, 1983-2024; orange dots are first M5+ mainshocks](docs/img/quakes_3d.gif)
+
+Every dot is one of the 43,880 M4+ earthquakes of 1983-2024, at its true depth (no vertical exaggeration): pale = shallow,
+teal = deep, orange = the first M5+ mainshocks this research is about. The sinking Pacific plate shows up as a slanted
+sheet of dots. In 2011 there were 6,183 M4+ shocks but only 74 first mainshocks, close to other years (42-70).
+These are past earthquakes, not predictions. Page and data: [docs/3d](docs/3d).
+
+点の 1 つ 1 つが地震です（1983〜2024 年、M4 以上、43,880 回）。白っぽい点は浅く、青緑は深く、橙は「一発目」の M5 以上です。沈み込むプレートの形が見えます。過去の記録で、予測ではありません。
+
+*Source / 出典: 気象庁「地震月報（カタログ編）」を加工して作成 (processed from the JMA catalogue). Coastline: Natural Earth.*
+
 ## 2. What the problem looks like (earlier world stage) / 地図で見る（以前の世界の舞台）
 
 <picture>
