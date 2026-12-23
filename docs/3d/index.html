@@ -112,7 +112,7 @@ $('fb').innerHTML=YR.map(r=>`<i data-y="${r[0]}" style="height:${r[2]/mf*100}%">
 for(const e of ['yb','fb'])for(const ev of ['pointerover','click'])$(e).addEventListener(ev,x=>{const r=YR[x.target.dataset.y-1983];if(r)$('yo').textContent=`${r[0]}年：M4以上 ${fmt(r[1])}回、最初の地震 ${r[2]}回`});
 $('dep').innerHTML=DEP.map(d=>`<div class="b"><span>${d[0]}</span><div><i style="width:${d[1]/18848*62}%"></i>${fmt(d[1])}回</div><small>最初の地震</small><div class="o"><i style="width:${d[2]/18848*62}%"></i>${d[2]}回</div></div>`).join('');
 
-let R3=null;
+let R3=null,need=3; // need: 動きが無くても描く残りコマ数（止まっている間は描かない）
 function init(){
  const T=THREE,cv=$('c'),r=new T.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setClearColor(0x06272b);
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,1,10,12000),ct=new T.OrbitControls(cam,cv);
@@ -147,12 +147,12 @@ function init(){
   const a=[cam.position.clone(),ct.target.clone(),new T.Vector3(...p),new T.Vector3(...t)];an={a,s:still||!R3?-1e9:performance.now()};
   U.on.value=v.c?1:0;coast.material.opacity=v.c?.3:.9;if(v.c){const A=v.az*Math.PI/180;U.c.value.set(...v.c);U.n.value.set(Math.sin(A),Math.cos(A));U.w.value=v.w;U.l.value=v.l}
   for(const s of cities.children){const[x,y]=s.userData;s.visible=!v.c||inSec(v,x,y,1.0)}mkFrame(v)}
- function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const off=w<600?30:55;cam.setViewOffset(w,h,0,-off,w,h);cam.updateProjectionMatrix();U.px.value=r.getPixelRatio()*h/760}
+ function size(){const w=$('stage').clientWidth,h=$('stage').clientHeight;r.setSize(w,h,false);cam.aspect=w/h;const off=w<600?30:55;cam.setViewOffset(w,h,0,-off,w,h);cam.updateProjectionMatrix();U.px.value=r.getPixelRatio()*h/760;need=3}
  const ro=new ResizeObserver(()=>{size()});ro.observe($('stage'));size();
  ct.addEventListener('start',()=>{an=null;$('tip').style.display='none'});
- function loop(n){requestAnimationFrame(loop);if(playing)tick(n);
+ function loop(n){requestAnimationFrame(loop);const moving=!!an;if(playing)tick(n);
   if(an){let k=Math.min(1,(n-an.s)/900);k=k*k*(3-2*k);cam.position.lerpVectors(an.a[0],an.a[2],k);ct.target.lerpVectors(an.a[1],an.a[3],k);if(k>=1)an=null}
-  ct.update();r.render(sc,cam)}
+  const mv=ct.update();if(playing||moving||mv||need>0){need--;r.render(sc,cam)}}
  R3={U,fly:null,cam,cv};fly(V[view]);R3.fly=fly;requestAnimationFrame(loop);
  // ふれた点の説明
  let down=null;const hit=e=>{const b=cv.getBoundingClientRect(),mxx=e.clientX-b.left,my=e.clientY-b.top,M=new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).elements;let best=-1,bz=1e9,bd=e.pointerType=='touch'?18:9;const W=b.width/2,H=b.height/2;let bs=1e9;
@@ -169,7 +169,7 @@ let now=dayEnd(2024);
 function inSec(v,x,y){const A=v.az*Math.PI/180,q=[x-v.c[0],y-v.c[1]];return Math.abs(q[0]*Math.sin(A)+q[1]*Math.cos(A))<v.w&&Math.abs(q[0]*Math.cos(A)-q[1]*Math.sin(A))<v.l}
 const vis=i=>D.t[i]<=now&&D.m[i]>=minM&&(!first||D.f[i])&&(!V[view].c||inSec(V[view],D.x[i],D.y[i]));
 function count(){let n=0;for(let i=0;i<N;i++)if(vis(i))n++;$('cnt').textContent=`いま見えている地震：${fmt(n)}回`}
-function upd(){for(const k in V)press($('v-'+k),k==view);for(const m of [40,50,60,70])press($('m-'+m),m==minM);press($('f1'),first);$('note').textContent=V[view].note;
+function upd(){need=3;for(const k in V)press($('v-'+k),k==view);for(const m of [40,50,60,70])press($('m-'+m),m==minM);press($('f1'),first);$('note').textContent=V[view].note;
  $('year').value=year;$('yo2').textContent=year==1983?'1983年':`1983〜${year}年`;$('play').textContent=playing?'■ 止める':'▶ 再生';$('yr').hidden=!playing;$('yr').textContent=year;
  if(R3){const U=R3.U;U.t.value=now;U.m.value=minM;U.f.value=first?1:0;U.fl.value=playing?1:0;count()}}
 function go(k){view=k;$('tip').style.display='none';if(R3)R3.fly(V[k]);upd()}
