@@ -56,9 +56,9 @@ logger = logging.getLogger(__name__)
 
 FNET_NETWORK_CODE = "0103"
 FNET_SENSOR_TYPE = "broadband"
-# Backfill window starts at the practical operational era (2000-01-01)
-# rather than the 1995 network inception, to keep gap_days realistic.
-FNET_START_STR = "2000-01-01"
+# Backfill window starts where the NIED portal starts serving F-net waveforms
+# (2004-04-01, same as Hi-net). Earlier dates can never be fetched here.
+FNET_START_STR = "2004-04-01"
 
 # HinetPy constraints — shared NIED account quota with S-net.
 # Split: snet 60 + fnet 60 = 120 per run (out of NIED ~150 daily budget).
