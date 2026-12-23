@@ -96,9 +96,4 @@ jobs:
           FETCH_LAT_C: ${{ inputs.lat_c }}
           FETCH_LON_C: ${{ inputs.lon_c }}
         run: python scripts/fetch_hinet_research.py
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: hinet-research
-          path: hinet_research.tar.gz
-          retention-days: 5
+      # No upload step: NIED's terms forbid redistributing waveforms, and artifacts of a public repository can be downloaded by others.
