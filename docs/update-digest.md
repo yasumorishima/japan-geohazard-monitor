@@ -1250,3 +1250,11 @@ the bursts. Ten of those 11 had foreshocks or a swarm of M >= 4 nearby. In 2006-
 had no M >= 3 within 50 km in the ten days before, and there the alarm caught none; 34 instrument and text files read on
 that silent kind show nothing at this size. Phenology, clouds, magnetic storms and water quality are not found either
 (update 203).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. First
+earthquakes with no M >= 3 within 50 km in the ten days before are not all silent below M 3: small earthquakes of
+M 1.0-2.9 within 10 km are about twice as frequent as usual in the last day (4.3% against 2.1% before M >= 5.0), and
+this held on 2025-2026. The excess is seen before shallow ones (less than 30 km) and hardly at all from 70 km down; part
+of that may be weaker observation of deep and offshore places. The signal is absent before most of these earthquakes and
+also occurs on ordinary days, so it does not improve the forecast: a 24-hour map gained nothing over the whole class.
+Slow earthquakes, activity 50 to 400 km away and ground tilt from levelling are not found at this size (update 204).
