@@ -27,20 +27,24 @@ It is research, not a warning service.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/skill_gauge_dark.png">
-  <img alt="Gauge from 0.5 (coin toss) to 1.0: now 0.776, goal 0.90" src="docs/img/skill_gauge_light.png">
+  <img alt="Gauge from 0.5 (coin toss) to 1.0: now 0.781, goal 0.90" src="docs/img/skill_gauge_light.png">
 </picture>
 
 The score is the chance that a day shortly before a first mainshock is ranked above a quiet day
 (0.5 = coin toss, 1.0 = always right).
 
-- **0.776** (95% interval 0.763 to 0.787): every quiet day counted, tested year by year on 1998-2024 with a model that
-  uses only the Japan Meteorological Agency (JMA) catalogue and only the years before each test.
-- A map of where quakes happened before gives 0.759 on its own.
-- **What works and what does not yet:** the score comes from knowing *where*. *When* is not solved: within one cell,
-  before its first mainshock, the model scores 0.50, a coin toss.
-- **Goal 0.90**: not reached yet. Distance from now: 0.024 to 0.80, 0.124 to 0.90.
+- **0.781** on 2003-2024: every quiet day counted, tested year by year with a model that uses only the Japan
+  Meteorological Agency (JMA) catalogue and only the years before each test.
+- **0.790** (95% interval 0.746 to 0.829) on 2025-2026, two years that played no part in building the model. It rests on
+  133 first mainshocks and JMA's provisional daily lists, so it says "the score holds", not "the score rose".
+- A map of where quakes happened before gives 0.759 on its own (1998-2024).
+- **What changed since the first Japan figure (0.776 on 1998-2024):** small earthquakes were added -- where they gather,
+  and how active they were lately. On the same years, 2003-2024, that is 0.777 before and 0.781 after.
+- **What works and what does not yet:** most of the score comes from knowing *where*. *When* is only slightly better than
+  chance: within one cell, before its first mainshock, the model scores 0.55 (0.50 = coin toss).
+- **Goal 0.90**: not reached yet. Distance from 0.781: 0.019 to 0.80, 0.119 to 0.90.
 
-いまは 0.776（正直軸）、目標は 0.90 です。「どこで」は見え始めていますが、「いつ」はまだ偶然と同じです。
+いまは 0.781（正直軸、2003〜2024 年）、モデル作りに一切使っていない 2025〜2026 年でも 0.790 で、目標は 0.90 です。「どこで」は見え始めていますが、「いつ」は偶然よりわずかに良い程度（0.55）です。
 
 *Since 2026-12-21 the research looks at Japan with Japanese data. Before that it used a world stage (first M6+
 mainshocks, 0.778). The two stages differ in area, magnitude and catalogue, so their scores cannot be compared.*
@@ -99,17 +103,26 @@ scores come from periods the models never saw. Every result is recorded, includi
 Satellites, the ionosphere, ocean height and temperature, gravity, gas, the atmosphere and more were each tested for
 a signal before first mainshocks. None showed one big enough to be worth a full test at the sizes measured.
 A "no" is a result too: it tells the next researcher where the hint is *not* at this size, and the search continues
-with new data and new methods. These 70 readings belong to the earlier world stage. On the Japan stage two sources have
-been read so far, JMA phase picks and daily GNSS positions; neither improved the score in the form tried.
+with new data and new methods. The picture and its 70 readings belong to the earlier world stage.
 
-衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。これは以前の世界の舞台での結果です。日本の舞台では、気象庁の検測値と GNSS の日ごとの座標の 2 つを読み、試した形ではまだ改善していません。
+On the Japan stage, about 40 readings of Japanese data other than the earthquake list have been made so far: ground
+movement (GNSS), tides, sea temperature, currents and height, rain, snow, air pressure and soil wetness, the ionosphere,
+geomagnetism, slow earthquakes, ground vibration, volcanoes, active faults, geology, gravity, heat flow and more. None
+improved the score in the forms tried: on average they did no better than the same data with the years or places shifted
+on purpose. The one thing that helped was the small earthquakes in JMA's own list.
+
+衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。図の 70 種類は以前の世界の舞台での結果です。日本の舞台では、地面の動き・潮位・海・雨や雪・気圧・電離圏・地磁気・スロー地震・地面の揺れ・火山・活断層・地質など約 40 回分を読みましたが、試した形ではどれも、わざと年や場所をずらしたデータと差がありませんでした。効いたのは、気象庁の記録にある小さな地震だけです。
 
 ## 5. Read this before quoting a number / 数字を引用する前に
 
 - **Scope.** The 1,032 watched cells contain 0.935 of the first M5+ mainshocks around Japan. Cells are 0.5 degrees wide
   and days are scored in 3-day steps; a day counts as "before" when a first mainshock follows within 34 days.
-- **Uneven by region.** Kanto-Izu reads 0.719 and Chubu-Kinki 0.701, below the average.
-- **Final catalogue.** The score uses the JMA catalogue as finally revised, not as it stood on each day.
+- **Which years.** 2003-2024 was also used to decide which earthquake columns to keep, so 0.781 may flatter the model a
+  little; 1988-1997 reads 0.731 and 1998-2002 reads 0.755. Only 2025-2026 was untouched.
+- **Better-looking variants exist and are not quoted.** Some combined models read up to 0.796 on 2003-2024, but on
+  2025-2026 they did no better than the plain one.
+- **Uneven by region.** Kanto-Izu reads 0.730 and Chubu-Kinki 0.671 (2003-2024), below the average.
+- **Final catalogue.** Up to 2024 the score uses the JMA catalogue as finally revised, not as it stood on each day.
 - **World-stage numbers** (0.778 / 0.787 and everything up to update 200) are past records.
 - **Old 0.90+ numbers.** The 0.90-0.92 AUCs in older updates (mostly 55-116) are pooled figures carried by aftershocks,
   not skill at first mainshocks; the goal of 0.90 has not been reached (full note in [docs/RESEARCH.md](docs/RESEARCH.md)).
@@ -141,6 +154,7 @@ deformation from public APIs and shows them on one map. Details: [docs/RESEARCH.
 
 
 - Earthquake data: USGS, P2P地震情報, 気象庁
+- Japan-stage readings (update 201 on; aggregate results only, no source data redistributed): 気象庁 (JMA: earthquake bulletin and daily lists, intensity, tide, AMeDAS, radiosonde, ocean analyses, typhoon tracks, volcanic bulletins; JRA-3Q reanalysis, CC BY-NC-SA 4.0), Nevada Geodetic Laboratory (GNSS), NIED (Hi-net [10.17598/NIED.0003](https://doi.org/10.17598/NIED.0003), F-net [10.17598/NIED.0005](https://doi.org/10.17598/NIED.0005), S-net [10.17598/NIED.0007](https://doi.org/10.17598/NIED.0007), J-SHIS), 日本海洋データセンター (JODC: tide, J-EGG500), Slow Earthquake Database (Kano et al. 2018, [10.1785/0220180021](https://doi.org/10.1785/0220180021)), Japan University Network Earthquake Catalog Hypocenters File, 地質調査総合センター (GSJ/AIST, processed), 国立環境研究所 環境展望台, NICT (ionosonde), Nagoya University ISEE, IISEE / Utsu catalogue of damaging earthquakes, 国土地理院 (elevation tiles)
 - Focal mechanisms: Global CMT Project (Ekström et al., 2012)
 - AMeDAS / Volcano: 気象庁
 - Geomagnetic: NOAA SWPC, GFZ Potsdam, WDC Kyoto (Kakioka Observatory)

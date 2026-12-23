@@ -68,8 +68,8 @@ def fig1():
     honest = [r for r in rows if "(honest axis)" in r["arena"]]
     main = [r for r in rows if "(main axis)" in r["arena"]]
     assert len(honest) == 1 and len(main) == 1, "stand.csv needs one honest-axis and one main-axis row"
-    fig.suptitle("First earthquakes in Japan: isolated M>=5.0 within 34 days (rows 1-4; JMA catalogue)\n"
-                 "now %.3f on the honest axis (main axis %.3f); the goal is %.2f"
+    fig.suptitle("First earthquakes in Japan: isolated M>=5.0 within 34 days (rows 1-6; JMA catalogue)\n"
+                 "now %.3f on the honest axis (first model, main axis %.3f); the goal is %.2f"
                  % (honest[0]["auc"], main[0]["auc"], GOAL), fontsize=16, x=0.01, ha="left", color=INK)
     style(ax)
     fig.text(0.01, 0.01, "Rows marked 'past world stage' use another area, magnitude (M>=6) and catalogue: past records, not comparable with the Japan rows.", fontsize=10.5, color=MUTED)
