@@ -1240,3 +1240,13 @@ read up to 0.796 on seen years but gain nothing on 2025-2026 and are not quoted.
 data (sea, weather, ionosphere, geomagnetism, GNSS, slow earthquakes, ground vibration, geology and more) are not found
 at this size: on average they equal copies with shifted years or places. What is missing is which year a cell fires
 (update 202).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. Beside the
+seismicity part of the official national hazard model, which is made for 30 to 50 years and not for this question, the
+model reads 0.796 against 0.759 for earthquakes no deeper than 70 km; the comparison favours our model. As a separate,
+shorter question, a map redrawn every day for the next 24 hours becomes sharper with bursts of very small earthquakes:
+in 2025-2026 its top 0.1% (drawn after the year was over) held 11 of 115 first M >= 5.0 mainshocks, against 3 without
+the bursts. Ten of those 11 had foreshocks or a swarm of M >= 4 nearby. In 2006-2024, 56% of first M >= 5.0 mainshocks
+had no M >= 3 within 50 km in the ten days before, and there the alarm caught none; 34 instrument and text files read on
+that silent kind show nothing at this size. Phenology, clouds, magnetic storms and water quality are not found either
+(update 203).
