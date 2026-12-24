@@ -23,6 +23,7 @@ from scipy import signal
 from scipy.fft import irfft, rfft
 
 NET, FS, BAND = "0101", 50, (2.0, 16.0)
+VERSION = 2  # of the rules an event was fetched with; older files are fetched again
 VP, VS = 6.0, 3.46
 OUT = os.environ.get("WAVE_OUT", "out")
 MAX_REQ = int(os.environ.get("WAVE_MAX_REQUESTS", "100"))
@@ -65,7 +66,16 @@ def wait_free():
         time.sleep(120)
 
 
-def fetch(cl, codes, start, minutes):
+def fetch(cl, codes, start, minutes, waits=(30, 120)):
+    """fetch_once, asked again after each wait when the service gives no data"""
+    for w in (*waits, None):
+        out = fetch_once(cl, codes, start, minutes)
+        if out is not None or w is None:
+            return out
+        time.sleep(w)
+
+
+def fetch_once(cl, codes, start, minutes):
     """{station: {component: samples at FS}} of one request, in memory only"""
     from HinetPy import win32
     from obspy import read
@@ -81,8 +91,8 @@ def fetch(cl, codes, start, minutes):
         time.sleep(2)
         if not (isinstance(data, tuple) and len(data) == 2 and data[0] and data[1]):
             state["fail"] += 1
-            if state["fail"] >= 5:
-                raise Stop("5 requests in a row without data (daily limit or the service is down)")
+            if state["fail"] >= 9:
+                raise Stop("9 requests in a row without data (daily limit or the service is down)")
             return None
         state["fail"] = 0
         win32.extract_sac(data[0], data[1], outdir=work)
@@ -175,16 +185,19 @@ def planted(day, ch, ev, rng, mags=(0.0, 0.5, 1.0)):
 
 def one_event(cl, i, ev, stations_all):
     here = xyz(ev["lat"], ev["lon"])
-    near = sorted(stations_all, key=lambda s: np.linalg.norm(xyz(*stations_all[s]) - here))[:4]
-    st = {s: stations_all[s] for s in near}
-    tpl = []
+    near8 = sorted(stations_all, key=lambda s: np.linalg.norm(xyz(*stations_all[s]) - here))[:8]
+    waves = []
     for t in ev["tpl"]:
         o = datetime.fromisoformat(t["t"])
         s = o.replace(second=0, microsecond=0) - timedelta(minutes=1)
-        w = fetch(cl, near, s, 3)
-        ch = cut_template(w, t, (o - s).total_seconds(), st) if w else []
+        waves.append((t, (o - s).total_seconds(), fetch(cl, near8, s, 3) or {}))
+    # many stations are younger than the earthquake: the 4 nearest that hold data in the most templates
+    near = sorted(near8, key=lambda s: -sum(s in w for _, _, w in waves))[:4]
+    st, tpl = {s: stations_all[s] for s in near}, []
+    for t, rel, w in waves:
+        ch = cut_template({s: c for s, c in w.items() if s in near}, t, rel, st)
         tpl.append(ch if len({c[0] for c in ch}) >= 3 and len(ch) >= 5 else [])
-    rec = {"i": i, "stations": near, "tpl_channels": [len(c) for c in tpl], "win": []}
+    rec = {"v": VERSION, "i": i, "stations": near, "tpl_channels": [len(c) for c in tpl], "win": []}
     if not any(tpl):
         return rec
     m0 = datetime.fromisoformat(ev["t"]).replace(second=0, microsecond=0)
@@ -214,6 +227,9 @@ def main():
     from HinetPy import Client
     plan = json.load(open("research/wave_before/plan.json"))
     os.makedirs(OUT, exist_ok=True)
+    for f in glob.glob(f"{OUT}/*.json"):
+        if json.load(open(f)).get("v") != VERSION:
+            os.remove(f)
     todo = [i for i in range(len(plan)) if not os.path.exists(f"{OUT}/{i:03d}.json")]
     k = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) * 7 % max(len(todo), 1)
     todo = todo[k:] + todo[:k]  # an event whose waves are missing cannot hold up every run
