@@ -1,0 +1,88 @@
+name: Waves before silent first earthquakes
+
+# Research fetch (owner's yes, 2026-12-24): Hi-net waves of the last 3 hours before 100 first
+# earthquakes and of usual days, about 1,500 one-hour requests, 100 per run, 2 runs a day.
+# START: one manual run.  The scheduled runs do nothing until the branch wave-before-out exists
+# (the first manual run makes it), and nothing again once every event is done.
+# STOP: disable this workflow, or delete the branch wave-before-out.
+# Only correlation peak times and heights are kept.  NIED forbids redistributing waveforms:
+# never add an upload step for them.
+
+on:
+  workflow_dispatch:
+    inputs:
+      memo:
+        description: "Run intent (required)"
+        required: true
+  schedule:
+    - cron: '40 4 * * *'
+    - cron: '40 16 * * *'
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: wave-before
+  cancel-in-progress: false
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get what is done
+        id: st
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          mkdir -p out
+          rc=0; git ls-remote --exit-code --heads origin wave-before-out >/dev/null || rc=$?
+          if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then echo "cannot reach the repository"; exit 1; fi  # never mistake this for "no results yet"
+          if [ "$rc" = 0 ]; then
+            git fetch -q --depth 1 origin wave-before-out
+            git archive FETCH_HEAD | tar -x -C out
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "not started by hand yet"; echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$(ls out/*.json 2>/dev/null | wc -l)" -ge "$(jq length research/wave_before/plan.json)" ]; then
+            echo "all events are done"; echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.st.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install and test
+        if: steps.st.outputs.go == 'true'
+        run: |
+          pip install HinetPy==0.13.0 obspy numpy scipy
+          python scripts/test_wave_before.py
+      - name: Build win32tools (catwin32 + win2sac_32)
+        if: steps.st.outputs.go == 'true'
+        env:
+          HINET_USER: ${{ secrets.HINET_USER }}
+          HINET_PASS: ${{ secrets.HINET_PASS }}
+        run: |
+          python3 -c "import os; from HinetPy import Client; Client(os.environ['HINET_USER'], os.environ['HINET_PASS'])._get_win32tools()"
+          tar -xf win32tools.tar.gz && rm win32tools.tar.gz
+          cd win32tools && make && mkdir -p bin && mv catwin32.src/catwin32 win2sac.src/win2sac_32 bin/
+          echo "$PWD/bin" >> "$GITHUB_PATH"
+      - name: Search
+        if: steps.st.outputs.go == 'true'
+        env:
+          HINET_USER: ${{ secrets.HINET_USER }}
+          HINET_PASS: ${{ secrets.HINET_PASS }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONHASHSEED: "0"
+        run: python scripts/wave_before.py
+      - name: Keep the peak lists
+        if: always() && steps.st.outputs.go == 'true'
+        run: |
+          cd out && ls *.json >/dev/null 2>&1 || { echo "nothing to keep"; exit 0; }
+          git init -q . && git checkout -q -b wave-before-out && git add *.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Correlation peaks: $(ls *.json | wc -l) events"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" wave-before-out
