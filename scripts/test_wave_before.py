@@ -16,11 +16,14 @@ rng = np.random.default_rng(1)
 SHAPE = {(s, c): rng.normal(size=400) * np.exp(-np.arange(400) / 90) for s in ST for c in "UNE"}
 
 
+YOUNG = set()  # stations without data
+
+
 def fake_fetch(cl, codes, start, minutes):
     W.state["req"] += 1
     n, out = minutes * 60 * W.FS, {}
     quakes = [(datetime.fromisoformat(t["t"]), 2.0) for t in EV["tpl"]] + [(h, 1.2) for h in HIDDEN]
-    for s in codes:
+    for s in set(codes) - YOUNG:
         d = np.linalg.norm(W.xyz(EV["lat"], EV["lon"], EV["dep"]) - W.xyz(*ST[s]))
         for c in "UNE":
             x = np.random.default_rng(abs(hash((s, c, start))) % 2 ** 32).normal(size=n)
@@ -32,6 +35,12 @@ def fake_fetch(cl, codes, start, minutes):
     return out
 
 
+calls = []
+W.fetch_once = lambda *a: calls.append(a) or (None if len(calls) < 3 else {"x": 1})
+assert W.fetch(None, [], None, 3, waits=(0, 0)) == {"x": 1} and len(calls) == 3
+calls.clear()
+W.fetch_once = lambda *a: calls.append(a)
+assert W.fetch(None, [], None, 3, waits=(0, 0)) is None and len(calls) == 3
 W.fetch = fake_fetch
 r = W.one_event(None, 0, EV, ST)
 assert W.state["req"] == 15, W.state
@@ -45,5 +54,7 @@ assert all((w["t"][0]["rv"] or [[0, 0, 0]])[0][2] < 9 for w in r["win"])
 p = np.array(r["win"][1]["t"][0]["plant"])
 assert p[p[:, 0] == 1.0, 1].min() > 9 > p[p[:, 0] == 0.0, 1].min() - 20
 print("found", got[:3], "expected", want, "| planted", {m: p[p[:, 0] == m, 1].tolist() for m in (0., .5, 1.)})
-W.state["req"] = W.MAX_REQ
+YOUNG.add("N.AAAH")
+q = W.one_event(None, 0, EV, ST)
+assert "N.AAAH" not in q["stations"] and "N.EEEH" in q["stations"] and len(q["win"]) == 4, q["stations"]
 print("OK")
