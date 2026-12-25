@@ -1,9 +1,9 @@
-"""Writes the map that GitHub shows inside README.md (a ```geojson block: drag to move, zoom, press a mark for details).
+"""Writes the map that GitHub shows inside README.md (a ```geojson block: drag to move, wheel to zoom).
 
 python3 scripts/make_readme_map.py   -> replaces the block between the MAP markers of README.md
 
-Discs (areas, because GitHub lumps point marks into numbers): the first (isolated) M6+ mainshocks of docs/3d/quakes.csv (processed from the JMA catalogue), coloured by depth, wider for larger
-magnitude (the width says nothing about the shaken area).
+Discs (areas, because GitHub lumps point marks into numbers): the first (isolated) M6+ mainshocks of docs/3d/quakes.csv (processed from the JMA catalogue), wider for larger magnitude (the width
+says nothing about the shaken area). GitHub draws every area in one colour and shows no details for it.
 quakes.csv keeps whole km from 36N 136E (azimuthal equidistant), so places are good to about 1 km."""
 import csv
 import datetime
@@ -14,7 +14,6 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 START, END = "<!-- MAP_START -->", "<!-- MAP_END -->"
 MINMAG = 60                                       # magnitude * 10
-DEPTH = [(30, "#ff7350"), (70, "#f2b134"), (1e9, "#1f9e6e")]
 
 
 def lonlat(x, y, r=6371.):
@@ -35,15 +34,13 @@ def disc(x, y, r, n=12):
 def main():
     out = []
     for q in csv.DictReader(open(os.path.join(ROOT, "docs", "3d", "quakes.csv"))):
-        m, z = int(q["mag10"]), float(q["depth"])
+        m = int(q["mag10"])
         if q["first"] != "1" or m < MINMAG:
             continue
         day = datetime.date(1983, 1, 1) + datetime.timedelta(int(float(q["day"])))
         out.append({"type": "Feature", "properties": {
-            "date": day.isoformat(), "M": m / 10, "depth km": int(z),
-            "fill": next(c for lim, c in DEPTH if z < lim), "fill-opacity": .75,
-            "stroke": "#ffffff", "stroke-width": 1},
-            "geometry": {"type": "Polygon", "coordinates": [disc(float(q["x"]), float(q["y"]), 14 * 1.45 ** (m / 10 - 6))]}})
+            "date": day.isoformat(), "M": m / 10},
+            "geometry": {"type": "Polygon", "coordinates": [disc(float(q["x"]), float(q["y"]), 22 * 1.45 ** (m / 10 - 6))]}})
     out.sort(key=lambda f: -f["properties"]["M"])          # small ones on top
     s = '{"type":"FeatureCollection","features":[\n' + ",\n".join(
         json.dumps(f, separators=(",", ":")) for f in out) + "\n]}"
