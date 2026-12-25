@@ -3,10 +3,10 @@
 python3 scripts/make_readme_stl.py          -> replaces the block between the STL markers of README.md
 python3 scripts/make_readme_stl.py OUT.stl  -> writes the model alone
 
-From above: land and sea floor around the main islands, docs/3d/height.png (NOAA ETOPO 2022, public domain; heights
-drawn EX times, land lifted by LIFT km so that the coast shows in one colour). From below: the first (isolated) M6+
+The main islands of Japan (coast: docs/3d/coast.json, Natural Earth; heights: docs/3d/height.png, NOAA ETOPO 2022,
+both public domain; heights drawn EX times, on a slab SLAB km thick) and, hanging below, the first (isolated) M6+
 mainshocks of docs/3d/quakes.csv (processed from the JMA catalogue) as small solids at their true depth.
-Units: km / 10. x = east, y = north, z = up. Needs numpy, scipy, pillow."""
+Units: km / 10. x = east, y = north, z = up. Needs numpy, scipy, shapely, pillow."""
 import csv
 import json
 import os
@@ -17,38 +17,60 @@ from PIL import Image
 from scipy.interpolate import LinearNDInterpolator
 from scipy.ndimage import maximum_filter, uniform_filter
 from scipy.spatial import Delaunay
+from shapely import contains_xy
+from shapely.geometry import Point, Polygon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D3 = os.path.join(ROOT, "docs", "3d")
-EX, LIFT, MINMAG, POINTS = 10, 14, 60, 1150
+EX, SLAB, MINMAG, POINTS = 16, 12, 60, 620
 X0, X1, Y0, Y1 = -700, 950, -700, 1050          # km from 36N 136E
 START, END = "<!-- STL_START -->", "<!-- STL_END -->"
 
 
+def islands():
+    for r in json.load(open(os.path.join(D3, "coast.json"))):
+        if len(r) < 4 or r[0] != r[-1]:
+            continue
+        g = Polygon(r).buffer(0)
+        c = g.centroid
+        if g.area > 400 and X0 < c.x < X1 and Y0 < c.y < Y1 and c.x > -640 + max(0, c.y + 200) * 1.05:
+            g = g.simplify(5)
+            yield g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area)
+
+
 def surface():
-    """Greedy triangulation: keep adding the grid points where the mesh is most wrong, until POINTS corners."""
+    """Coast corners plus the inland grid points where the mesh is most wrong (greedy), and the walls of the slab."""
     h = np.asarray(Image.open(os.path.join(D3, "height.png"))).astype(float) * .056 - 10.2
-    h = h[(1300 - Y1) // 5:(1300 - Y0) // 5 + 1, (X0 + 1550) // 5:(X1 + 1550) // 5 + 1]
-    land = uniform_filter((h > .03).astype(float), 3) >= .5
-    z = np.where(land, np.maximum(uniform_filter(h, 3), 0) * EX + LIFT, np.minimum(uniform_filter(h, 5), 0) * EX)
-    ny, nx = z.shape
-    jj, ii = np.mgrid[:ny, :nx]
-    x, y = X0 + ii * 5., Y1 - jj * 5.
-    use = np.zeros(z.shape, bool)
-    use[::ny - 1, ::50] = use[::50, ::nx - 1] = use[::ny - 1, ::nx - 1] = True
-    while use.sum() < POINTS:
-        f = LinearNDInterpolator(np.c_[x[use], y[use]], z[use])
-        e = np.nan_to_num(np.abs(f(x, y) - z)) * np.where(maximum_filter(land, 5), 2., 1.)
-        top = (e == maximum_filter(e, 7)) & (e > 0) & ~use
-        k = min(60, POINTS - use.sum(), top.sum())
-        if k == 0:
-            break
-        use |= top & (e >= np.sort(e[top])[-k])
-    p = np.c_[x[use], y[use], z[use]]
-    out = []
-    for t in Delaunay(p[:, :2]).simplices:
-        a, b, c = p[t]
-        out.append((a, b, c) if np.cross(b - a, c - a)[2] > 0 else (a, c, b))
+    h = np.maximum(uniform_filter(h, 3), 0) * EX
+    jj, ii = np.mgrid[:h.shape[0], :h.shape[1]]
+    x, y = -1550 + ii * 5., 1300 - jj * 5.
+    isl = list(islands())
+    total, out = sum(g.area for g in isl), []
+    for g in isl:
+        ring = np.array(g.exterior.coords)[:-1]
+        if not g.exterior.is_ccw:
+            ring = ring[::-1]
+        p = np.c_[ring, np.zeros(len(ring))]
+        inner = contains_xy(g.buffer(-7), x, y)
+        left = int(POINTS * g.area / total)
+        while left > 0 and inner.any():
+            f = LinearNDInterpolator(p[:, :2], p[:, 2])
+            e = np.where(inner, np.abs(np.nan_to_num(f(x, y)) - h), 0)
+            top = (e == maximum_filter(e, 5)) & (e > 0)
+            k = min(25, left, top.sum())
+            if k == 0:
+                break
+            top &= e >= np.sort(e[top])[-k]
+            p = np.r_[p, np.c_[x[top], y[top], h[top]]]
+            inner &= ~top
+            left -= top.sum()
+        for t in Delaunay(p[:, :2]).simplices:
+            a, b, c = p[t]
+            if g.contains(Point((a + b + c)[:2] / 3)):
+                out.append((a, b, c) if np.cross(b - a, c - a)[2] > 0 else (a, c, b))
+        for a, b in zip(ring, np.roll(ring, -1, 0)):
+            a0, b0, a1, b1 = (*a, -SLAB), (*b, -SLAB), (*a, 0), (*b, 0)
+            out += [(a0, b0, b1), (a0, b1, a1)]
     return out
 
 
