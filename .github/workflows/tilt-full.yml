@@ -1,0 +1,72 @@
+name: Sea-floor tilt (S-net accelerometers)
+
+# Research fetch (owner's yes, 2026-12-25): one 5-minute request for each day 2016-09-01 to 2025-12-31,
+# 100 a day at most and 3,409 in all (counted in requests.txt of the branch tilt-out).
+# Does nothing until the waves of wave-before.yml are all there, and nothing again once every day is done.
+# Only the median and spread per station and axis are kept, encrypted with research/tilt/public.pem.
+# NIED forbids redistributing waveforms: never add an upload step for them.
+# STOP: disable this workflow.
+
+on:
+  schedule:
+    - cron: '10 5 * * *'
+    - cron: '10 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: wave-before
+  cancel-in-progress: false
+
+jobs:
+  tilt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is it our turn
+        id: st
+        run: |
+          git fetch -q --depth 1 origin wave-before-out
+          n=$(git grep -l '"v":2' FETCH_HEAD -- '*.json' | wc -l); need=$(jq length research/wave_before/plan.json); echo "waves $n of $need"
+          git clone -q --depth 1 -b tilt-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out
+          held=$(ls out/*.enc | wc -l); asked=$(cat out/requests.txt 2>/dev/null | wc -l); echo "days $held, requests $asked"
+          if [ "$n" -ge "$need" ] && [ "$held" -lt 3409 ] && [ "$asked" -lt 3409 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.st.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+      - name: Install and test
+        if: steps.st.outputs.go == 'true'
+        run: |
+          pip install HinetPy==0.13.0 obspy numpy scipy
+          cd scripts && python test_tilt_snet.py
+      - name: Build win32tools (catwin32 + win2sac_32)
+        if: steps.st.outputs.go == 'true'
+        env:
+          HINET_USER: ${{ secrets.HINET_USER }}
+          HINET_PASS: ${{ secrets.HINET_PASS }}
+        run: |
+          python3 -c "import os; from HinetPy import Client; Client(os.environ['HINET_USER'], os.environ['HINET_PASS'])._get_win32tools()"
+          tar -xf win32tools.tar.gz && rm win32tools.tar.gz
+          cd win32tools && make && mkdir -p bin && mv catwin32.src/catwin32 win2sac.src/win2sac_32 bin/
+          echo "$PWD/bin" >> "$GITHUB_PATH"
+      - name: Fetch
+        if: steps.st.outputs.go == 'true'
+        env:
+          HINET_USER: ${{ secrets.HINET_USER }}
+          HINET_PASS: ${{ secrets.HINET_PASS }}
+          GH_TOKEN: ${{ github.token }}
+          TILT_MAX_REQUESTS: "50"
+          TILT_PER_DAY: "100"
+          TILT_TOTAL: "3409"
+        run: python scripts/tilt_snet.py research/tilt/dates_all.txt out research/tilt/public.pem
+      - name: Keep the encrypted values
+        if: always() && steps.st.outputs.go == 'true'
+        run: |
+          cd out && git add '*.enc' '*.key' requests.txt && git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -q -m "Encrypted tilt values: $(ls *.enc | wc -l) days"
+          git push -q origin tilt-out

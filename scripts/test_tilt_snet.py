@@ -13,4 +13,7 @@ def broken(f):
     if f.endswith("Y.SAC"): raise TypeError("Unknown format")
     return fake(0)(f)
 assert set(t.reduce(F, broken)["N.S1N01"]) == {"X", "Z"}
+L = [["2027-01-03", "2016-09-01", "0"]] * 2 + [["2027-01-03", "2016-09-02", "0"]]
+assert t.allowed(L, "2027-01-03", 50, 100, 3409) == 50 and t.allowed(L, "2027-01-03", 50, 40, 3409) == 37 and t.allowed(L, "2027-01-04", 50, 100, 5) == 2 and t.allowed(L * 2000, "x", 50, 100, 3409) == 0
+assert t.todo(["2016-09-01", "2016-09-02", "2016-09-03", "2016-09-04"], {"2016-09-04"}, L) == ["2016-09-02", "2016-09-03"]
 print("PASS")
