@@ -67,7 +67,7 @@ These are past earthquakes, not predictions. Page source and data: [docs/3d](doc
 
 点の 1 つ 1 つが地震です（1983〜2024 年、M4 以上、43,880 回）。白っぽい点は浅く、青緑は深く、橙は「一発目」の M5 以上です。沈み込むプレートの形が見えます。過去の記録で、予測ではありません。
 
-*Source / 出典: 気象庁「地震月報（カタログ編）」を加工して作成 (processed from the JMA catalogue). Coastline: Natural Earth.*
+*Source / 出典: 気象庁「地震月報（カタログ編）」を加工して作成 (processed from the JMA catalogue). Relief: NOAA NCEI ETOPO 2022 (heights drawn 6x; earthquake depths to scale). Coastline: Natural Earth.*
 
 ## 2. What the problem looks like (earlier world stage) / 地図で見る（以前の世界の舞台）
 
