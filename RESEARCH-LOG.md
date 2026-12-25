@@ -1080,6 +1080,22 @@ Every research narrative entry from the README, moved here unchanged on 2026-08-
 
 **Sources of this update.** 気象庁 (地震月報（カタログ編）, sea temperature, geomagnetic field, ocean fields); J-DOSS sea level, 日本海洋データセンター; 国土地理院 (geomagnetic field); 原子力規制庁．“日本の環境放射能と放射線”．https://www.envraddb.go.jp/ （参照 2026-12-24）; 国立環境研究所 環境展望台 大気汚染常時監視データファイル. https://tenbou.nies.go.jp/download/, （参照 2026-12-24）; NIED Hi-net (10.17598/NIED.0003), F-net (10.17598/NIED.0005), S-net (10.17598/NIED.0007); National Research Institute for Earth Science and Disaster Resilience (2025), Strong Ground Motion Flat File (強震動データフラットファイル, K-NET and KiK-net, 2025 version), https://doi.org/10.17598/NIED.0032, with its hypocentres from 気象庁 (地震月報（カタログ編）, https://www.data.jma.go.jp/eqev/data/bulletin/index.html, and 気象庁一元化処理震源リスト, https://hinetwww11.bosai.go.jp/auth/JMA/jmalist.php?LANG=ja) (added 2026-12-25; left out by mistake at first); GNSS products of the Nevada Geodetic Laboratory (Blewitt, Hammond and Kreemer 2018, doi 10.1029/2018EO104623); electron content of ISEE, Nagoya University; ionosondes of NICT; JRA-3Q of JMA; MODIS ground temperature (NASA); broadband networks JP (JMA), IU, II, PS and G (GEOSCOPE, doi 10.18715/GEOSCOPE.G) through EarthScope. Results are processed by us; no data are passed on here.
 
+**Further sources of this update** (added 2026-12-25; they were used in rounds 1398 to 1530 and left out by mistake at first).
+- NIED: velocity structure of Japan, Matsubara et al. (2022), Earth, Planets and Space 74:171, https://doi.org/10.1186/s40623-022-01724-0; Hi-net tilt records of December 2010 to March 2011, Hirose, Kato and Kimura (2024), https://doi.org/10.17598/NIED.0028 and https://doi.org/10.1029/2024GL109384; JUICE catalogue, Yano et al. (2017), Tectonophysics 702, 19-28, https://doi.org/10.1016/j.tecto.2017.02.017.
+- 産業技術総合研究所 地質調査総合センター: mechanisms of small earthquakes, Uchide, Shiina and Imanishi (2022), GSJ Open-File Report no. 738.
+- 国土交通省: 国土数値情報ダウンロードサイト, ダムデータ (https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-W01.html); 全国地下水資料台帳, 国土調査（水調査） (https://nlftp.mlit.go.jp/kokjo/inspect/landclassification/water/f9_exp.html), placed by town with the 歴史的行政区域データセット (CC BY 4.0).
+- Ground water: 岐阜県 都市建築部 (CC BY); 熊本市環境局 (公共データ利用規約 1.0).
+- 国立科学博物館 海棲哺乳類ストランディングデータベース, https://www.kahaku.go.jp/research/db/zoology/marmam/drift/ (参照 2026-12-24).
+- Cosmic-ray muons at Nagoya: GMDN collaboration, Global Muon Detector Network (GMDN) data, http://hdl.handle.net/10091/0002001448.
+- 海上保安庁 sea-floor positions (GNSS-A): Yokota, Ishikawa and Watanabe (2018), Scientific Data 5:180182, https://doi.org/10.1038/sdata.2018.182 (CC BY-NC 4.0).
+- Attenuation below Japan: Wang and Zhao (2025), https://doi.org/10.6084/m9.figshare.28498169.
+- Strain rate and stress: Kosugi and Mitsui (2022), https://doi.org/10.6084/m9.figshare.21099162 and https://doi.org/10.6084/m9.figshare.21099165 (CC BY); fine strain rate from public and private GNSS stations: Ohtate et al. (2026), https://doi.org/10.6084/m9.figshare.33969919 and https://doi.org/10.6084/m9.figshare.33969922 (CC BY).
+- Repeating earthquakes: Igarashi (2020), Earth, Planets and Space 72, https://doi.org/10.1186/s40623-020-01205-2. Deep low-frequency earthquakes under volcanoes: Kurihara and Obara (2021), https://doi.org/10.5281/zenodo.4263748 (CC BY 4.0).
+- Slow earthquakes: Slow Earthquake Database (Kano et al. 2018, https://doi.org/10.1785/0220180021; JSPS KAKENHI JP21H05200, JP16H06472), lists of NIED, Yano, Baba, Takemura, Nakamura and Sagae, and slow slips of Nishimura and Okada; Takemura, Baba and Itoh (2026), https://doi.org/10.5281/zenodo.24146294 (CC BY 4.0).
+- Plate depths: F. Hirose, 気象研究所, from Baba et al. (2002), Nakajima and Hasegawa (2006, 2007), Hirose et al. (2008a, b), Nakajima et al. (2009) and Kita et al. (2010).
+
+All were processed by us; no data are passed on here.
+
 Next: the waves of the last three hours at Hi-net stations for 100 silent first earthquakes (fetch under way), and the frozen tests on the years from 2025 on. "Not found" means in this form and at this size; the data stay candidates. This is research, not a warning service; warnings come from JMA. Distances from 0.781: 0.019 to 0.80, 0.119 to 0.90. The goal of a genuine 0.90 is held open.
 
 ## update 206 (2026-12-25)
