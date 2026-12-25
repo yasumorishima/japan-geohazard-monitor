@@ -22,7 +22,7 @@ from shapely.geometry import Point, Polygon
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D3 = os.path.join(ROOT, "docs", "3d")
-EX, SLAB, MINMAG, POINTS = 16, 12, 60, 620
+EX, SLAB, MINMAG, POINTS = 16, 12, 60, 480
 X0, X1, Y0, Y1 = -700, 950, -700, 1050          # km from 36N 136E
 START, END = "<!-- STL_START -->", "<!-- STL_END -->"
 
@@ -34,7 +34,7 @@ def islands():
         g = Polygon(r).buffer(0)
         c = g.centroid
         if g.area > 400 and X0 < c.x < X1 and Y0 < c.y < Y1 and c.x > -640 + max(0, c.y + 200) * 1.05:
-            g = g.simplify(5)
+            g = g.simplify(7)
             yield g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area)
 
 
