@@ -11,7 +11,9 @@ NET, HOUR, MIN = "0120A", 3, 5            # 03:00 JST, five minutes
 def reduce(files, read):
     out = {}
     for f in sorted(files):
-        p = os.path.basename(f).rsplit(".", 2); x = read(f)[0].data.astype("f8"); x = x[np.isfinite(x)]
+        try: x = read(f)[0].data.astype("f8")
+        except Exception as e: print("unreadable", os.path.basename(f), os.path.getsize(f) if os.path.exists(f) else "", type(e).__name__, flush=True); continue
+        p = os.path.basename(f).rsplit(".", 2); x = x[np.isfinite(x)]
         if len(x) > 1000: h = np.array_split(x, 10); m = [float(np.mean(v)) for v in h]; out.setdefault(p[0], {})[p[1]] = [float(np.median(m)), float(np.std(m)), float(np.median(abs(x - np.median(x))))]
     return out
 
