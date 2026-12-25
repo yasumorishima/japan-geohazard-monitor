@@ -74,7 +74,6 @@ CSES_DELAY = 2.0
 
 # Date range for continuous hourly fetch
 HOURLY_START_YEAR = 2011
-HOURLY_END_YEAR = 2026
 
 # Max days per station per run.
 # 3 stations × 500 days ÷ 7-day batches ≈ 215 requests at 0.5s delay.
@@ -292,15 +291,18 @@ def _generate_all_dates(start_year: int, end_year: int) -> list[datetime]:
 
 
 async def fetch_intermagnet_hourly(session: aiohttp.ClientSession, now: str):
-    """Fetch continuous hourly INTERMAGNET data for all stations, 2011-2026.
+    """Fetch continuous hourly INTERMAGNET data for all stations, 2011 to yesterday.
 
     Processes in monthly batches with progress logging. Skips dates that
     already exist in geomag_hourly table.
     """
-    all_dates = _generate_all_dates(HOURLY_START_YEAR, HOURLY_END_YEAR)
+    # The end is the current year, not a constant: a fixed 2026 would have stopped
+    # the fetch on 2027-01-01 with "all dates already fetched".
+    end_year = datetime.now(timezone.utc).year
+    all_dates = _generate_all_dates(HOURLY_START_YEAR, end_year)
     logger.info(
         "INTERMAGNET hourly: %d total dates in range %d-%d",
-        len(all_dates), HOURLY_START_YEAR, HOURLY_END_YEAR,
+        len(all_dates), HOURLY_START_YEAR, end_year,
     )
 
     # Get existing date-station pairs to skip
