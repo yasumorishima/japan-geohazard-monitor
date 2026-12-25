@@ -37,6 +37,10 @@ class Stop(Exception):
     """The run has to end here; what is finished is kept."""
 
 
+class NoAnswer(Exception):
+    """the service did not answer: unlike an answer without data, nothing is known about the waves"""
+
+
 def xyz(la, lo, dep=0.0):
     a, o, r = np.radians(la), np.radians(lo), 6371.0 - dep
     return r * np.array([np.cos(a) * np.cos(o), np.cos(a) * np.sin(o), np.sin(a)])
@@ -69,7 +73,12 @@ def wait_free():
 def fetch(cl, codes, start, minutes, waits=(30, 120)):
     """fetch_once, asked again after each wait when the service gives no data"""
     for w in (*waits, None):
-        out = fetch_once(cl, codes, start, minutes)
+        try:
+            out = fetch_once(cl, codes, start, minutes)
+        except NoAnswer:
+            if w is None:
+                raise
+            out = None
         if out is not None or w is None:
             return out
         time.sleep(w)
@@ -85,9 +94,16 @@ def fetch_once(cl, codes, start, minutes):
         raise Stop("time budget is used")
     wait_free()
     with tempfile.TemporaryDirectory(prefix="wave_") as work:
-        cl.select_stations(NET, codes)
-        state["req"] += 1
-        data = cl.get_continuous_waveform(NET, start, minutes, outdir=work)
+        try:
+            cl.select_stations(NET, codes)
+            state["req"] += 1
+            data = cl.get_continuous_waveform(NET, start, minutes, outdir=work)
+        except (OSError, TimeoutError) as e:  # requests' errors are OSErrors; a slow server counts as no data
+            print("no answer:", repr(e)[:120], flush=True)
+            state["fail"] += 1
+            if state["fail"] >= 9:
+                raise Stop("9 requests in a row without an answer")
+            raise NoAnswer
         time.sleep(2)
         if not (isinstance(data, tuple) and len(data) == 2 and data[0] and data[1]):
             state["fail"] += 1
@@ -246,7 +262,11 @@ def main():
             if state["req"] + 15 > MAX_REQ:
                 print("not enough requests left for another event", flush=True)
                 break
-            rec = one_event(cl, i, plan[i], stations)
+            try:
+                rec = one_event(cl, i, plan[i], stations)
+            except NoAnswer:  # not written, so a later run asks for it again
+                print("event", i, "skipped, the service did not answer", flush=True)
+                continue
             with open(f"{OUT}/{i:03d}.json", "w") as f:
                 json.dump(rec, f, separators=(",", ":"))
             done += 1
