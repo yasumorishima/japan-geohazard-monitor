@@ -1268,3 +1268,13 @@ first earthquake of M >= 3.0 from other years a little better than counts do (60
 the place is given; put on the map it adds nothing. An estimate from the counts says that a map with exact steady rates
 would read about 0.80, and about 0.82 with the pairs of earthquakes that come within a month; the rest of the way needs
 information from the days before the single silent earthquake (update 205).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. As a warning,
+the best 10% of the cells on the day hold 42% of the first M >= 5.0 of 2003-2024 (39% with those outside the cells counted
+as missed; a plain activity map 26%); no cell was ever given more than 10% for 34 days. Earthquakes missing from JMA's
+list, found by other groups, tell the date a little better off Sanriku and in all Japan in 2011-12, only before small
+first earthquakes and only where the place is given. Water pressure in deep boreholes passed its rule and was withdrawn by
+its own check: the excess came from the three weeks after 11 March 2011. Satellite gravity, tides, the ratio of P to S
+speed, slow slip and the speed of waves in the rock (26 years at Inuyama, two years of sea floor off Kii) are not found at
+these sizes. An estimate says that causes acting over several hundred kilometres leave little room; the most room is
+within about 50 km (update 206).
