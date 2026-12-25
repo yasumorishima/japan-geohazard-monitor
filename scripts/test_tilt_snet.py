@@ -9,4 +9,8 @@ def fake(tilt):
 F = ["/x/N.S1N01.%s.SAC" % a for a in "XYZ"]; a, b = (t.reduce(F, fake(v)) for v in (0, 5e-6)); ang = lambda o: np.arctan2(o["N.S1N01"]["X"][0], o["N.S1N01"]["Y"][0]); print("5 microradian read as %.2f" % ((ang(b) - ang(a)) * 1e6)); assert abs(ang(b) - ang(a) - 5e-6) < 1e-6
 with tempfile.TemporaryDirectory() as w:
     subprocess.run(["openssl", "genrsa", "-out", w + "/p", "3072"], check=True, capture_output=True); subprocess.run(["openssl", "rsa", "-in", w + "/p", "-pubout", "-out", w + "/q"], check=True, capture_output=True); t.seal(a, w + "/2020-01-01", w + "/q"); assert t.unseal(w + "/2020-01-01", w + "/p") == a; assert b"N.S1N01" not in open(w + "/2020-01-01.enc", "rb").read()
+def broken(f):
+    if f.endswith("Y.SAC"): raise TypeError("Unknown format")
+    return fake(0)(f)
+assert set(t.reduce(F, broken)["N.S1N01"]) == {"X", "Z"}
 print("PASS")

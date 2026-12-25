@@ -52,7 +52,7 @@ jobs:
           HINET_USER: ${{ secrets.HINET_USER }}
           HINET_PASS: ${{ secrets.HINET_PASS }}
           GH_TOKEN: ${{ github.token }}
-          TILT_MAX_REQUESTS: "30"
+          TILT_MAX_REQUESTS: "15"  # 15 of the 30 were used by the first run
         run: python scripts/tilt_snet.py research/tilt/dates.txt out research/tilt/public.pem
       - name: Keep the encrypted values
         if: always()
