@@ -1258,3 +1258,13 @@ this held on 2025-2026. The excess is seen before shallow ones (less than 30 km)
 of that may be weaker observation of deep and offshore places. The signal is absent before most of these earthquakes and
 also occurs on ordinary days, so it does not improve the forecast: a 24-hour map gained nothing over the whole class.
 Slow earthquakes, activity 50 to 400 km away and ground tilt from levelling are not found at this size (update 204).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. Japan's
+instruments were compared at the first earthquakes themselves with other dates at the same place, over 3 to 30 days and
+over the last 1 to 6 hours: 145 readings look like chance as a whole, and changes over 3 to 12 months show nothing at
+this size (a few have no verdict). Waves at open broadband stations add members to bursts of small earthquakes that JMA's
+list already shows, not hidden ones. A small network that reads the raw list of small earthquakes tells the date of a
+first earthquake of M >= 3.0 from other years a little better than counts do (60.0% against 57.7% of pairs), but only when
+the place is given; put on the map it adds nothing. An estimate from the counts says that a map with exact steady rates
+would read about 0.80, and about 0.82 with the pairs of earthquakes that come within a month; the rest of the way needs
+information from the days before the single silent earthquake (update 205).
