@@ -2,7 +2,8 @@
 
 python3 scripts/make_readme_map.py   -> replaces the block between the MAP markers of README.md
 
-Marks: the first (isolated) M6+ mainshocks of docs/3d/quakes.csv (processed from the JMA catalogue), coloured by depth.
+Discs (areas, because GitHub lumps point marks into numbers): the first (isolated) M6+ mainshocks of docs/3d/quakes.csv (processed from the JMA catalogue), coloured by depth, wider for larger
+magnitude (the width says nothing about the shaken area).
 quakes.csv keeps whole km from 36N 136E (azimuthal equidistant), so places are good to about 1 km."""
 import csv
 import datetime
@@ -13,7 +14,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 START, END = "<!-- MAP_START -->", "<!-- MAP_END -->"
 MINMAG = 60                                       # magnitude * 10
-DEPTH = [(30, "#ff7350"), (70, "#f2b134"), (1e9, "#1d7f87")]
+DEPTH = [(30, "#ff7350"), (70, "#f2b134"), (1e9, "#1f9e6e")]
 
 
 def lonlat(x, y, r=6371.):
@@ -26,6 +27,11 @@ def lonlat(x, y, r=6371.):
     return round(136 + math.degrees(lo), 2), round(math.degrees(la), 2)
 
 
+def disc(x, y, r, n=12):
+    p = [lonlat(x + r * math.cos(2 * math.pi * k / n), y + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    return p + p[:1]
+
+
 def main():
     out = []
     for q in csv.DictReader(open(os.path.join(ROOT, "docs", "3d", "quakes.csv"))):
@@ -35,9 +41,10 @@ def main():
         day = datetime.date(1983, 1, 1) + datetime.timedelta(int(float(q["day"])))
         out.append({"type": "Feature", "properties": {
             "date": day.isoformat(), "M": m / 10, "depth km": int(z),
-            "marker-color": next(c for lim, c in DEPTH if z < lim),
-            "marker-size": "small" if m < 65 else "medium" if m < 70 else "large"},
-            "geometry": {"type": "Point", "coordinates": lonlat(float(q["x"]), float(q["y"]))}})
+            "fill": next(c for lim, c in DEPTH if z < lim), "fill-opacity": .75,
+            "stroke": "#ffffff", "stroke-width": 1},
+            "geometry": {"type": "Polygon", "coordinates": [disc(float(q["x"]), float(q["y"]), 14 * 1.45 ** (m / 10 - 6))]}})
+    out.sort(key=lambda f: -f["properties"]["M"])          # small ones on top
     s = '{"type":"FeatureCollection","features":[\n' + ",\n".join(
         json.dumps(f, separators=(",", ":")) for f in out) + "\n]}"
     p = os.path.join(ROOT, "README.md")
