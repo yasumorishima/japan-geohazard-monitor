@@ -556,13 +556,17 @@ a signal before first mainshocks. None showed one big enough to be worth a full 
 A "no" is a result too: it tells the next researcher where the hint is *not* at this size, and the search continues
 with new data and new methods. The picture and its 70 readings belong to the earlier world stage.
 
-On the Japan stage, about 50 readings of Japanese data other than the earthquake list have been made so far: ground
+On the Japan stage, about 60 readings of Japanese data other than the earthquake list have been made so far: ground
 movement (GNSS), tides, sea temperature, currents and height, rain, snow, air pressure and soil wetness, the ionosphere,
-geomagnetism, slow earthquakes, ground vibration, volcanoes, active faults, geology, gravity, heat flow, strainmeters, plant and animal dates, water quality and more. None
+geomagnetism, slow earthquakes, ground vibration, volcanoes, active faults, geology, gravity, heat flow, strainmeters, plant and animal dates, water quality, satellite rain, haze and
+sunlight, tides on the faults themselves and more. None
 improved the score in the forms tried: on average they did no better than the same data with the years or places shifted
 on purpose. The one thing that helped was the small earthquakes in JMA's own list.
+The same instruments were also compared in the hours, days and months before the first earthquakes themselves, against
+other dates at the same place: nothing changed at the sizes that could be seen, except that small shallow earthquakes
+close by become more frequent. About 30% of the first M >= 5.0 have nothing of M >= 3 near them in the month before.
 
-衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。図の 70 種類は以前の世界の舞台での結果です。日本の舞台では、地面の動き・潮位・海・雨や雪・気圧・電離圏・地磁気・スロー地震・地面の揺れ・火山・活断層・地質・ひずみ計・動植物の季節・水質など約 50 回分を読みましたが、試した形ではどれも、わざと年や場所をずらしたデータと差がありませんでした。効いたのは、気象庁の記録にある小さな地震だけです。
+衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。図の 70 種類は以前の世界の舞台での結果です。日本の舞台では、地面の動き・潮位・海・雨や雪・気圧・電離圏・地磁気・スロー地震・地面の揺れ・火山・活断層・地質・ひずみ計・動植物の季節・水質・衛星の雨やもや・断層にかかる潮の力など約 60 回分を読みましたが、試した形ではどれも、わざと年や場所をずらしたデータと差がありませんでした。効いたのは、気象庁の記録にある小さな地震だけです。最初の地震の直前（数時間・数日・数か月）を同じ場所の別の日と比べても、見える大きさで変わっていたのは、近くの浅い小さな地震が増えることだけでした。M5 以上の最初の地震の約 3 割は、前の 1 か月に近くで M3 以上が 1 つも起きていません。
 
 ## 5. Read this before quoting a number / 数字を引用する前に
 
@@ -605,7 +609,7 @@ deformation from public APIs and shows them on one map. Details: [docs/RESEARCH.
 
 
 - Earthquake data: USGS, P2P地震情報, 気象庁
-- Japan-stage readings (update 201 on; aggregate results only, no source data redistributed): 気象庁 (JMA: earthquake bulletin and daily lists, intensity, tide, AMeDAS, radiosonde, ocean analyses, typhoon tracks, volcanic bulletins, borehole strain, phenology, Kakioka geomagnetism; JRA-3Q reanalysis, CC BY-NC-SA 4.0), Nevada Geodetic Laboratory (GNSS), NIED (Hi-net [10.17598/NIED.0003](https://doi.org/10.17598/NIED.0003), F-net [10.17598/NIED.0005](https://doi.org/10.17598/NIED.0005), S-net [10.17598/NIED.0007](https://doi.org/10.17598/NIED.0007), J-SHIS), 日本海洋データセンター (JODC: tide, J-EGG500), Slow Earthquake Database (Kano et al. 2018, [10.1785/0220180021](https://doi.org/10.1785/0220180021)), Japan University Network Earthquake Catalog Hypocenters File, 地質調査総合センター (GSJ/AIST, processed), 国立環境研究所 環境展望台, 国立環境研究所「環境数値データベース」公共用水域水質検体値データファイル (processed), 地震調査研究推進本部 (monthly evaluations), NICT (ionosonde), Nagoya University ISEE, IISEE / Utsu catalogue of damaging earthquakes, 国土地理院 (elevation tiles; [地磁気測量](https://vldb.gsi.go.jp/sokuchi/geomag/); [一等水準点検測成果集録](https://vldb.gsi.go.jp/sokuchi/level/KENSOKUSYUROKU/), town positions from 歴史的行政区域データセット, CC BY 4.0), intermediate-depth earthquake catalogue of Zhai et al. 2023 ([10.17632/4fk4ybnfhg.1](https://doi.org/10.17632/4fk4ybnfhg.1), CC BY 4.0)
+- Japan-stage readings (update 201 on; aggregate results only, no source data redistributed): 気象庁 (JMA: earthquake bulletin and daily lists, intensity, tide, AMeDAS, radiosonde, ocean analyses, typhoon tracks, volcanic bulletins, borehole strain, phenology, Kakioka geomagnetism; JRA-3Q reanalysis, CC BY-NC-SA 4.0), Nevada Geodetic Laboratory (GNSS), NIED (Hi-net [10.17598/NIED.0003](https://doi.org/10.17598/NIED.0003), F-net [10.17598/NIED.0005](https://doi.org/10.17598/NIED.0005), S-net [10.17598/NIED.0007](https://doi.org/10.17598/NIED.0007), J-SHIS), 日本海洋データセンター (JODC: tide, J-EGG500), Slow Earthquake Database (Kano et al. 2018, [10.1785/0220180021](https://doi.org/10.1785/0220180021)), Japan University Network Earthquake Catalog Hypocenters File, 地質調査総合センター (GSJ/AIST, processed), 国立環境研究所 環境展望台, 国立環境研究所「環境数値データベース」公共用水域水質検体値データファイル (processed), 地震調査研究推進本部 (monthly evaluations), NICT (ionosonde), Nagoya University ISEE, IISEE / Utsu catalogue of damaging earthquakes, 国土地理院 (elevation tiles; [地磁気測量](https://vldb.gsi.go.jp/sokuchi/geomag/); [一等水準点検測成果集録](https://vldb.gsi.go.jp/sokuchi/level/KENSOKUSYUROKU/), town positions from 歴史的行政区域データセット, CC BY 4.0), intermediate-depth earthquake catalogue of Zhai et al. 2023 ([10.17632/4fk4ybnfhg.1](https://doi.org/10.17632/4fk4ybnfhg.1), CC BY 4.0), GSMaP / JASMES / G-Portal products obtained using the JAXA Earth API (JAXA), ocean tide model NAO.99Jb (National Astronomical Observatory of Japan); every update from 202 on ends with its full list of sources
 - Focal mechanisms: Global CMT Project (Ekström et al., 2012)
 - AMeDAS / Volcano: 気象庁
 - Geomagnetic: NOAA SWPC, GFZ Potsdam, WDC Kyoto (Kakioka Observatory)
