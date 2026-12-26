@@ -1278,3 +1278,12 @@ its own check: the excess came from the three weeks after 11 March 2011. Satelli
 speed, slow slip and the speed of waves in the rock (26 years at Inuyama, two years of sea floor off Kii) are not found at
 these sizes. An estimate says that causes acting over several hundred kilometres leave little room; the most room is
 within about 50 km (update 206).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. We found that our
+own reader had taken 99,798 depths of the JMA list ten times too shallow, mostly before 1995; the headline does not move,
+the 3-D map did, and the rounds that used those depths were read again. Tides of the ground and of the sea, air pressure,
+GNSS strain and slow slip are not seen to choose the fault on which a small earthquake starts, while the lasting stress of
+the M 9.0 of 2011 is seen from about 10 kPa on. Earthquakes missing from JMA's list, looked for in three more ways, add little
+or nothing. On 2025-2026 a network on the raw list of small earthquakes still tells dates at a known place, only for
+shallow earthquakes, and not clearly better than counts. Satellite rain, haze, sunlight, greenness, sea colour and soil
+wetness, and the ground above deep earthquakes, show no change at these sizes (update 207).
