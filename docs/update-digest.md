@@ -1287,3 +1287,12 @@ the M 9.0 of 2011 is seen from about 10 kPa on. Earthquakes missing from JMA's l
 or nothing. On 2025-2026 a network on the raw list of small earthquakes still tells dates at a known place, only for
 shallow earthquakes, and not clearly better than counts. Satellite rain, haze, sunlight, greenness, sea colour and soil
 wetness, and the ground above deep earthquakes, show no change at these sizes (update 207).
+
+The Japan number is unchanged: 0.781 on the honest axis (2003-2024), 0.790 on 2025-2026, 0.119 from 0.90. A second number
+now stands beside it, for another question: at places of about 5 km instead of half-degree cells, next 34 days, our fine
+map reads 0.835 on 2003-2024 and 0.847 on 2025-2026. On the same places the model behind 0.781, spread evenly, reads 0.784
+and 0.8005, and ETAS that knows our rule for a first earthquake 0.790 and 0.805. It is weaker for the large ones (0.777 for
+M >= 6.0, 0.707 for M >= 6.5). Averaged back over the cells, the fine map lifts our best cell model from 0.7887 to 0.7925. Its
+parts were chosen on past years and 2025-2026 has been looked at in more than a dozen readings, so it was frozen on 2026-12-31 for one
+reading on earthquakes from 2027 on. How the faults slip, repeating and slow earthquakes, and where the plates are locked
+do not add to it at this size (update 208).
