@@ -42,5 +42,16 @@
   "brier": 0.0275,
   "info_gain_nats": 3.695,
   "prob_gain_vs_clim": 0.73
+ },
+ "2026-10": {
+  "window": [
+   "2026-10-30",
+   "2026-12-03"
+  ],
+  "n_cells_hit": 8,
+  "auc": 0.8341,
+  "brier": 0.0601,
+  "info_gain_nats": 1.381,
+  "prob_gain_vs_clim": 0.62
  }
 }
