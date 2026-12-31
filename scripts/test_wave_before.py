@@ -1,6 +1,7 @@
 """Offline test of wave_before.py with made-up waves: python scripts/test_wave_before.py"""
 import os
 import sys
+import zlib
 from datetime import datetime, timedelta
 
 import numpy as np
@@ -26,7 +27,7 @@ def fake_fetch(cl, codes, start, minutes):
     for s in set(codes) - YOUNG:
         d = np.linalg.norm(W.xyz(EV["lat"], EV["lon"], EV["dep"]) - W.xyz(*ST[s]))
         for c in "UNE":
-            x = np.random.default_rng(abs(hash((s, c, start))) % 2 ** 32).normal(size=n)
+            x = np.random.default_rng(zlib.crc32(repr((s, c, start)).encode())).normal(size=n)
             for t, m in quakes:
                 k = int(((t - start).total_seconds() + d / (W.VP if c == "U" else W.VS)) * W.FS)
                 if 0 <= k < n - 400:
@@ -48,7 +49,7 @@ assert "N.EEEH" not in r["stations"] and min(r["tpl_channels"]) >= 5
 end = datetime(2015, 6, 1, 12, 33)
 want = [(h - (end - timedelta(minutes=180))).total_seconds() for h in HIDDEN]
 got = r["win"][0]["t"][0]["fw"]
-assert all(abs(got[i][0] - w) < .1 for i, w in enumerate(sorted(want, key=lambda w: -[g for g in got if abs(g[0] - w) < .1][0][1]))), (got[:3], want)
+assert all(abs(g - w) < .1 for g, w in zip(sorted(g[0] for g in got[:2]), sorted(want))), (got[:3], want)  # the two strongest, in either order
 assert got[1][2] > 12 and all(w["t"][0]["fw"][0][2] < 9 if w["t"][0]["fw"] else True for w in r["win"][1:]), "hidden earthquakes only on the event day"
 assert all((w["t"][0]["rv"] or [[0, 0, 0]])[0][2] < 9 for w in r["win"])
 p = np.array(r["win"][1]["t"][0]["plant"])
