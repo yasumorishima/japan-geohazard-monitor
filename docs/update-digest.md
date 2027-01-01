@@ -1316,3 +1316,10 @@ three hours a learner taught on the dates of small first earthquakes improves th
 hold a first M >= 5.0, but one place on alert is hit only about once in 40,000 alerts, so it is a ranking and not a warning.
 Looking back at the last 34-day map before each of the 95 first M >= 6.5 of 2003-2026, half stood higher than 85% of all places
 and dates; none of them was forecast (update 210).
+
+Both numbers are unchanged. Split by size, they are good at M 5.0 to 6.4. For the 32 first earthquakes of M 7.0 and above
+(2003-2024) our 5-km map reads 0.683 and loses to a plain map of where past M >= 3 earthquakes were frequent (0.754); the
+half-degree cells show the same (0.613 against 0.733). One cause is our own rule for M 5; counted for M 7.0 instead it gives
+0.747 against 0.742 for the plain map (45 earthquakes, 1988-2024), not clearly ahead. Heat from the sea surface, the errors of
+JMA's hypocentres and discoloured water at sea volcanoes show nothing before first earthquakes at this size. On 2027-01-01 a
+map was put on file, in a private repository, before the earthquakes it will be judged on (update 211).
