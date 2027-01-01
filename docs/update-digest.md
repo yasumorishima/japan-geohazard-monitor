@@ -1304,3 +1304,7 @@ everywhere; small earthquakes give 0.54 over 34 days. Telling the map how large 
 0.8415 (0.851 on 2025-2026), which is a better use of our rule for a first earthquake, not knowledge of the earth, so the official number stays at
 0.835. The stress left by past large earthquakes, finds of rare deep-sea fish, and a network on the raw list of small
 earthquakes do not add to it at this size (update 209).
+
+Correction of 2027-01-01 to update 209: most of the 0.016 that the date adds is our own rule for a first earthquake; real
+knowledge of the date adds about 0.005 over the next 34 days and 0.021 over the next 3 hours. Small earthquakes order the
+dates of a place at about 0.52 over 34 days, not 0.54 (0.5 is no information). 0.781, 0.835 and 0.847 are unchanged.
