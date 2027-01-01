@@ -1296,3 +1296,11 @@ M >= 6.0, 0.707 for M >= 6.5). Averaged back over the cells, the fine map lifts 
 parts were chosen on past years and 2025-2026 has been looked at in more than a dozen readings, so it was frozen on 2026-12-31 for one
 reading on earthquakes from 2027 on. How the faults slip, repeating and slow earthquakes, and where the plates are locked
 do not add to it at this size (update 208).
+
+Both numbers are unchanged. An audit of the map for places of about 5 km found no information from the future in it, but
+most of its score is the place: the same places on earlier dates read 0.818 against 0.834 on their own dates, so the date adds
+only 0.016 (0.024 on 2025-2026). To reach 0.90 there, something would have to order the dates of a place at about 0.79
+everywhere; small earthquakes give 0.54 over 34 days. Telling the map how large the earlier earthquake was lifts it to
+0.8415 (0.851 on 2025-2026), which is a better use of our rule for a first earthquake, not knowledge of the earth, so the official number stays at
+0.835. The stress left by past large earthquakes, finds of rare deep-sea fish, and a network on the raw list of small
+earthquakes do not add to it at this size (update 209).
