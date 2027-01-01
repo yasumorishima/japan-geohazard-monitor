@@ -60,13 +60,15 @@ the two must not be mixed, and the higher number is not a jump in skill. The fai
 | ETAS, the usual model of quakes that trigger quakes, taught our rule for "first" | 0.790 | 0.805 |
 | The model behind 0.781, its value spread evenly over the square, with the same rule | 0.784 | 0.8005 |
 
+- **Most of this 0.835 is knowing where, not when:** the same places scored on earlier dates of the same year still read
+  0.818. The date adds only 0.016 (2003-2024).
 - **Weak for the large ones** (2003-2024): 0.777 for M6.0 and above, 0.707 for M6.5 and above.
 - **Not yet a clean test:** parts of the map were chosen on past years, and 2025-2026 has been looked at in more
   than a dozen readings. The map was frozen on 2026-12-31 and will be judged once, on earthquakes from 2027-01-01 on.
 
 いまは 0.781（正直軸、2003〜2024 年）、モデル作りに一切使っていない 2025〜2026 年でも 0.790 で、目標は 0.90 です。「どこで」は見え始めていますが、「いつ」は偶然よりわずかに良い程度（0.55）です。「次の 24 時間」という短い問いでは、ごく小さな地震の群れが手がかりになりますが、効くのは前震がある場合だけです。M5 以上の一発目の 56%（2006〜2024 年）は、直前 10 日・50 km 以内に M3 以上がなく、そこでは一つも捉えられていません。ただし、そのうち浅い地震では、直前 1 日にすぐ近くで M3 未満の小さな地震が普段の 2 倍ほど多いことが分かりました（起きる回数が少なく、予測にはまだ使えません）。研究であり、警報ではありません（警報は気象庁の発表をご覧ください）。
 
-**2 つ目の数字（約 5 km の「点の細かさ」、今後 34 日）:** 0.781 は約 50 km 四方のマスごとの成績です。マスの中の「どの場所か」まで問うと、2003〜2024 年で 0.835、2025〜2026 年で 0.847 です。問いが違うので 0.781 とは比べられません。同じ問いで、標準的なモデル（ETAS に「一発目」の決まりを教えたもの）は 0.790 と 0.805、0.781 のモデルをマスの中に均等に広げたものは 0.784 と 0.8005 です。大きな地震には弱く、M6 以上で 0.777、M6.5 以上で 0.707 です（2003〜2024 年）。地図の一部は過去の年を見て選んだので、2026-12-31 に固定し、2027 年以降の地震で一度だけ採点します。
+**2 つ目の数字（約 5 km の「点の細かさ」、今後 34 日）:** 0.781 は約 50 km 四方のマスごとの成績です。マスの中の「どの場所か」まで問うと、2003〜2024 年で 0.835、2025〜2026 年で 0.847 です。問いが違うので 0.781 とは比べられません。同じ問いで、標準的なモデル（ETAS に「一発目」の決まりを教えたもの）は 0.790 と 0.805、0.781 のモデルをマスの中に均等に広げたものは 0.784 と 0.8005 です。**この 0.835 の大部分は「どこで」を当てる力です。** 同じ場所を別の日で採点しても 0.818 で、「いつ」の上乗せは 0.016 です（2003〜2024 年）。大きな地震には弱く、M6 以上で 0.777、M6.5 以上で 0.707 です（2003〜2024 年）。地図の一部は過去の年を見て選んだので、2026-12-31 に固定し、2027 年以降の地震で一度だけ採点します。
 
 *Since 2026-12-21 the research looks at Japan with Japanese data. Before that it used a world stage (first M6+
 mainshocks, 0.778). The two stages differ in area, magnitude and catalogue, so their scores cannot be compared.*
