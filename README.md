@@ -62,13 +62,16 @@ the two must not be mixed, and the higher number is not a jump in skill. The fai
 
 - **Most of this 0.835 is knowing where, not when:** the same places scored on earlier dates of the same year still read
   0.818. The date adds only 0.016 (2003-2024).
+- **What 0.90 would ask for here:** a clue that tells the right dates from other dates at the same place with a score of about
+  0.79, everywhere. Small earthquakes give 0.54 over 34 days. So the search is now for clues about *when*
+  ([update 209](RESEARCH-LOG.md#update-209-2027-01-01)).
 - **Weak for the large ones** (2003-2024): 0.777 for M6.0 and above, 0.707 for M6.5 and above.
 - **Not yet a clean test:** parts of the map were chosen on past years, and 2025-2026 has been looked at in more
   than a dozen readings. The map was frozen on 2026-12-31 and will be judged once, on earthquakes from 2027-01-01 on.
 
 いまは 0.781（正直軸、2003〜2024 年）、モデル作りに一切使っていない 2025〜2026 年でも 0.790 で、目標は 0.90 です。「どこで」は見え始めていますが、「いつ」は偶然よりわずかに良い程度（0.55）です。「次の 24 時間」という短い問いでは、ごく小さな地震の群れが手がかりになりますが、効くのは前震がある場合だけです。M5 以上の一発目の 56%（2006〜2024 年）は、直前 10 日・50 km 以内に M3 以上がなく、そこでは一つも捉えられていません。ただし、そのうち浅い地震では、直前 1 日にすぐ近くで M3 未満の小さな地震が普段の 2 倍ほど多いことが分かりました（起きる回数が少なく、予測にはまだ使えません）。研究であり、警報ではありません（警報は気象庁の発表をご覧ください）。
 
-**2 つ目の数字（約 5 km の「点の細かさ」、今後 34 日）:** 0.781 は約 50 km 四方のマスごとの成績です。マスの中の「どの場所か」まで問うと、2003〜2024 年で 0.835、2025〜2026 年で 0.847 です。問いが違うので 0.781 とは比べられません。同じ問いで、標準的なモデル（ETAS に「一発目」の決まりを教えたもの）は 0.790 と 0.805、0.781 のモデルをマスの中に均等に広げたものは 0.784 と 0.8005 です。**この 0.835 の大部分は「どこで」を当てる力です。** 同じ場所を別の日で採点しても 0.818 で、「いつ」の上乗せは 0.016 です（2003〜2024 年）。大きな地震には弱く、M6 以上で 0.777、M6.5 以上で 0.707 です（2003〜2024 年）。地図の一部は過去の年を見て選んだので、2026-12-31 に固定し、2027 年以降の地震で一度だけ採点します。
+**2 つ目の数字（約 5 km の「点の細かさ」、今後 34 日）:** 0.781 は約 50 km 四方のマスごとの成績です。マスの中の「どの場所か」まで問うと、2003〜2024 年で 0.835、2025〜2026 年で 0.847 です。問いが違うので 0.781 とは比べられません。同じ問いで、標準的なモデル（ETAS に「一発目」の決まりを教えたもの）は 0.790 と 0.805、0.781 のモデルをマスの中に均等に広げたものは 0.784 と 0.8005 です。**この 0.835 の大部分は「どこで」を当てる力です。** 同じ場所を別の日で採点しても 0.818 で、「いつ」の上乗せは 0.016 です（2003〜2024 年）。ここで 0.90 に届くには、同じ場所の中で「その日」を他の日と 0.79 ほどで見分ける手がかりが、どの場所でも要ります。小さな地震だけでは 0.54（34 日）なので、いまは「いつ」の手がかりを探しています（[更新 209](RESEARCH-LOG.md#update-209-2027-01-01)）。大きな地震には弱く、M6 以上で 0.777、M6.5 以上で 0.707 です（2003〜2024 年）。地図の一部は過去の年を見て選んだので、2026-12-31 に固定し、2027 年以降の地震で一度だけ採点します。
 
 *Since 2026-12-21 the research looks at Japan with Japanese data. Before that it used a world stage (first M6+
 mainshocks, 0.778). The two stages differ in area, magnitude and catalogue, so their scores cannot be compared.*
@@ -579,14 +582,14 @@ with new data and new methods. The picture and its 70 readings belong to the ear
 On the Japan stage, about 60 readings of Japanese data other than the earthquake list have been made so far: ground
 movement (GNSS), tides, sea temperature, currents and height, rain, snow, air pressure and soil wetness, the ionosphere,
 geomagnetism, slow earthquakes, ground vibration, volcanoes, active faults, geology, gravity, heat flow, strainmeters, plant and animal dates, water quality, satellite rain, haze and
-sunlight, tides on the faults themselves and more. None
+sunlight, tides on the faults themselves, finds of rare deep-sea fish such as the oarfish, and more. None
 improved the score in the forms tried: on average they did no better than the same data with the years or places shifted
 on purpose. The one thing that helped was the small earthquakes in JMA's own list.
 The same instruments were also compared in the hours, days and months before the first earthquakes themselves, against
 other dates at the same place: nothing changed at the sizes that could be seen, except that small shallow earthquakes
 close by become more frequent. About 30% of the first M >= 5.0 have nothing of M >= 3 near them in the month before.
 
-衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。図の 70 種類は以前の世界の舞台での結果です。日本の舞台では、地面の動き・潮位・海・雨や雪・気圧・電離圏・地磁気・スロー地震・地面の揺れ・火山・活断層・地質・ひずみ計・動植物の季節・水質・衛星の雨やもや・断層にかかる潮の力など約 60 回分を読みましたが、試した形ではどれも、わざと年や場所をずらしたデータと差がありませんでした。効いたのは、気象庁の記録にある小さな地震だけです。最初の地震の直前（数時間・数日・数か月）を同じ場所の別の日と比べても、見える大きさで変わっていたのは、近くの浅い小さな地震が増えることだけでした。M5 以上の最初の地震の約 3 割は、前の 1 か月に近くで M3 以上が 1 つも起きていません。
+衛星・電離圏・海洋・重力・ガスなど 70 種類を試し、いまの規模ではどれも十分な信号を示していません（「効かない」も結果です）。図の 70 種類は以前の世界の舞台での結果です。日本の舞台では、地面の動き・潮位・海・雨や雪・気圧・電離圏・地磁気・スロー地震・地面の揺れ・火山・活断層・地質・ひずみ計・動植物の季節・水質・衛星の雨やもや・断層にかかる潮の力・リュウグウノツカイなど珍しい深海魚の発見記録など約 60 回分を読みましたが、試した形ではどれも、わざと年や場所をずらしたデータと差がありませんでした。効いたのは、気象庁の記録にある小さな地震だけです。最初の地震の直前（数時間・数日・数か月）を同じ場所の別の日と比べても、見える大きさで変わっていたのは、近くの浅い小さな地震が増えることだけでした。M5 以上の最初の地震の約 3 割は、前の 1 か月に近くで M3 以上が 1 つも起きていません。
 
 ## 5. Read this before quoting a number / 数字を引用する前に
 
@@ -630,7 +633,7 @@ deformation from public APIs and shows them on one map. Details: [docs/RESEARCH.
 
 
 - Earthquake data: USGS, P2P地震情報, 気象庁
-- Japan-stage readings (update 201 on; aggregate results only, no source data redistributed): 気象庁 (JMA: earthquake bulletin and daily lists, intensity, tide, AMeDAS, radiosonde, ocean analyses, typhoon tracks, volcanic bulletins, borehole strain, phenology, Kakioka geomagnetism; JRA-3Q reanalysis, CC BY-NC-SA 4.0), Nevada Geodetic Laboratory (GNSS), NIED (Hi-net [10.17598/NIED.0003](https://doi.org/10.17598/NIED.0003), F-net [10.17598/NIED.0005](https://doi.org/10.17598/NIED.0005), S-net [10.17598/NIED.0007](https://doi.org/10.17598/NIED.0007), J-SHIS), 日本海洋データセンター (JODC: tide, J-EGG500), Slow Earthquake Database (Kano et al. 2018, [10.1785/0220180021](https://doi.org/10.1785/0220180021)), Japan University Network Earthquake Catalog Hypocenters File, 地質調査総合センター (GSJ/AIST, processed), 国立環境研究所 環境展望台, 国立環境研究所「環境数値データベース」公共用水域水質検体値データファイル (processed), 地震調査研究推進本部 (monthly evaluations), NICT (ionosonde), Nagoya University ISEE, IISEE / Utsu catalogue of damaging earthquakes, 国土地理院 (elevation tiles; [地磁気測量](https://vldb.gsi.go.jp/sokuchi/geomag/); [一等水準点検測成果集録](https://vldb.gsi.go.jp/sokuchi/level/KENSOKUSYUROKU/), town positions from 歴史的行政区域データセット, CC BY 4.0), intermediate-depth earthquake catalogue of Zhai et al. 2023 ([10.17632/4fk4ybnfhg.1](https://doi.org/10.17632/4fk4ybnfhg.1), CC BY 4.0), GSMaP / JASMES / G-Portal products obtained using the JAXA Earth API (JAXA), ocean tide model NAO.99Jb (National Astronomical Observatory of Japan); plate locking off northern Japan (Johnson 2026, [10.5281/zenodo.21073890](https://doi.org/10.5281/zenodo.21073890), CC BY 4.0) and stress build-up along the Nankai Trough (Yokota et al. 2026, [10.6084/m9.figshare.32563933](https://doi.org/10.6084/m9.figshare.32563933), CC BY 4.0); every update from 202 on ends with its full list of sources
+- Japan-stage readings (update 201 on; aggregate results only, no source data redistributed): 気象庁 (JMA: earthquake bulletin and daily lists, intensity, tide, AMeDAS, radiosonde, ocean analyses, typhoon tracks, volcanic bulletins, borehole strain, phenology, Kakioka geomagnetism; JRA-3Q reanalysis, CC BY-NC-SA 4.0), Nevada Geodetic Laboratory (GNSS), NIED (Hi-net [10.17598/NIED.0003](https://doi.org/10.17598/NIED.0003), F-net [10.17598/NIED.0005](https://doi.org/10.17598/NIED.0005), S-net [10.17598/NIED.0007](https://doi.org/10.17598/NIED.0007), J-SHIS), 日本海洋データセンター (JODC: tide, J-EGG500), Slow Earthquake Database (Kano et al. 2018, [10.1785/0220180021](https://doi.org/10.1785/0220180021)), Japan University Network Earthquake Catalog Hypocenters File, 地質調査総合センター (GSJ/AIST, processed), 国立環境研究所 環境展望台, 国立環境研究所「環境数値データベース」公共用水域水質検体値データファイル (processed), 地震調査研究推進本部 (monthly evaluations), NICT (ionosonde), Nagoya University ISEE, IISEE / Utsu catalogue of damaging earthquakes, 国土地理院 (elevation tiles; [地磁気測量](https://vldb.gsi.go.jp/sokuchi/geomag/); [一等水準点検測成果集録](https://vldb.gsi.go.jp/sokuchi/level/KENSOKUSYUROKU/), town positions from 歴史的行政区域データセット, CC BY 4.0), intermediate-depth earthquake catalogue of Zhai et al. 2023 ([10.17632/4fk4ybnfhg.1](https://doi.org/10.17632/4fk4ybnfhg.1), CC BY 4.0), GSMaP / JASMES / G-Portal products obtained using the JAXA Earth API (JAXA), ocean tide model NAO.99Jb (National Astronomical Observatory of Japan); plate locking off northern Japan (Johnson 2026, [10.5281/zenodo.21073890](https://doi.org/10.5281/zenodo.21073890), CC BY 4.0) and stress build-up along the Nankai Trough (Yokota et al. 2026, [10.6084/m9.figshare.32563933](https://doi.org/10.6084/m9.figshare.32563933), CC BY 4.0); deep-sea fish records from GBIF.org (datasets listed in update 209); every update from 202 on ends with its full list of sources
 - Focal mechanisms: Global CMT Project (Ekström et al., 2012)
 - AMeDAS / Volcano: 気象庁
 - Geomagnetic: NOAA SWPC, GFZ Potsdam, WDC Kyoto (Kakioka Observatory)
