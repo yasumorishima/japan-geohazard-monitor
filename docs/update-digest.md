@@ -1308,3 +1308,11 @@ earthquakes do not add to it at this size (update 209).
 Correction of 2027-01-01 to update 209: most of the 0.016 that the date adds is our own rule for a first earthquake; real
 knowledge of the date adds about 0.005 over the next 34 days and 0.021 over the next 3 hours. Small earthquakes order the
 dates of a place at about 0.52 over 34 days, not 0.54 (0.5 is no information). 0.781, 0.835 and 0.847 are unchanged.
+
+Both numbers are unchanged. The search for the date of an earthquake at a known place found nothing over 34 days: not in
+counts of small earthquakes, in GNSS over months, in heat radiated to space, or in lightning (all at these sizes). For the next
+three hours a learner taught on the dates of small first earthquakes improves the map, on a grid of about 5 km, from 0.856 to
+0.859 (years already seen; the test is on earthquakes from 2027 on). Its best 0.1% is about 130 to 143 times as likely as usual to
+hold a first M >= 5.0, but one place on alert is hit only about once in 40,000 alerts, so it is a ranking and not a warning.
+Looking back at the last 34-day map before each of the 95 first M >= 6.5 of 2003-2026, half stood higher than 85% of all places
+and dates; none of them was forecast (update 210).
