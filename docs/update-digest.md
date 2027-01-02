@@ -1323,3 +1323,10 @@ half-degree cells show the same (0.613 against 0.733). One cause is our own rule
 0.747 against 0.742 for the plain map (45 earthquakes, 1988-2024), not clearly ahead. Heat from the sea surface, the errors of
 JMA's hypocentres and discoloured water at sea volcanoes show nothing before first earthquakes at this size. On 2027-01-01 a
 map was put on file, in a private repository, before the earthquakes it will be judged on (update 211).
+
+Both numbers are unchanged. They depend on what is called a "first" earthquake: by five other definitions the same 5-km map
+reads 0.790 to 0.825 instead of 0.834, and when every M >= 5.0 counts, aftershocks too, a plain map is slightly ahead (0.805
+against 0.790). In plain words the map makes the places and dates that were hit 2.6 times as likely as an even spread does over
+the next 34 days (the standard model ETAS 2.0): a ranking of places, not a warning. Fish landings, milk and the chemistry of
+deep ground water, read by the month, show no change before first earthquakes at this size. Three results that had passed our
+own rules were withdrawn, one of them a scoring error of ours (update 212).
